@@ -108,35 +108,48 @@ export default function Footer() {
                 <h3 style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--text-tertiary)', marginBottom: '1.5rem' }}>
                   CONNECT
                 </h3>
-                <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '2.5rem', padding: 0 }}>
-                  {['Instagram', 'X', 'LinkedIn', 'Behance'].map((social) => (
-                    <li key={social}>
-                      <a
-                        href="#"
-                        onClick={(e) => e.preventDefault()}
-                        style={{
-                          fontSize: '1.1rem',
-                          fontWeight: 600,
-                          textTransform: 'uppercase',
-                          color: 'var(--text-primary)',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '0.4rem',
-                          textDecoration: 'none'
-                        }}
-                      >
-                        {social}
-                        <ArrowUpRight size={14} />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+                <ul
+  style={{
+    listStyle: 'none',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '1rem',
+    marginBottom: '2.5rem',
+    padding: 0
+  }}
+>
+  {[
+    { name: 'Instagram', url: ' https://www.instagram.com/studiosparkl/' },
+    { name: 'LinkedIn', url: ' https://www.linkedin.com/company/sparklstudio/' },
+    { name: 'Behance', url: 'https://www.behance.net/studiosparkl' }
+  ].map((social) => (
+    <li key={social.name}>
+      <a
+        href={social.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{
+          fontSize: '1.1rem',
+          fontWeight: 600,
+          textTransform: 'uppercase',
+          color: 'var(--text-primary)',
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '0.4rem',
+          textDecoration: 'none'
+        }}
+      >
+        {social.name}
+      </a>
+    </li>
+  ))}
+</ul>
 
                 <h3 style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--text-tertiary)', marginBottom: '0.5rem' }}>
                   DIRECT INQUIRIES
                 </h3>
                 <a
-                  href="mailto:hello@sparkl.studio"
+                  href="mailto:studiosparkl@outlook.com"
                   style={{
                     fontSize: '1.2rem',
                     fontWeight: 700,
@@ -144,7 +157,7 @@ export default function Footer() {
                     textDecoration: 'none'
                   }}
                 >
-                  hello@sparkl.studio
+                  studiosparkl@outlook.com
                 </a>
               </div>
             </div>

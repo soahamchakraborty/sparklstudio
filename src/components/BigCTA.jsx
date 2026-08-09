@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 
-export default function BigCTA({ onOpenContact }) {
+export default function BigCTA() {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -25,7 +26,6 @@ export default function BigCTA({ onOpenContact }) {
       time += 0.008;
       ctx.clearRect(0, 0, width, height);
 
-      // Subtle dynamic orbital ring geometry
       const centerX = width * 0.5;
       const centerY = height * 0.5;
 
@@ -59,7 +59,6 @@ export default function BigCTA({ onOpenContact }) {
         borderBottom: '1px solid var(--border-color-light)'
       }}
     >
-      {/* Background Animated Canvas */}
       <div style={{ position: 'absolute', inset: 0, opacity: 0.8, pointerEvents: 'none' }}>
         <canvas ref={canvasRef} style={{ width: '100%', height: '100%', display: 'block' }} />
       </div>
@@ -95,8 +94,8 @@ export default function BigCTA({ onOpenContact }) {
           Tell us what you're working on. Let's make it look impossible to ignore.
         </p>
 
-        <button
-          onClick={onOpenContact}
+        <Link
+          to="/contact"
           className="btn-primary"
           style={{
             backgroundColor: 'var(--bg-primary)',
@@ -108,7 +107,7 @@ export default function BigCTA({ onOpenContact }) {
         >
           <span>Start a project</span>
           <ArrowUpRight size={22} color="var(--accent)" />
-        </button>
+        </Link>
       </div>
     </section>
   );

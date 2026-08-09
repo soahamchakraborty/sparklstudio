@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 
-export default function Footer({ onOpenContact }) {
+export default function Footer() {
   const [time, setTime] = useState('');
 
   useEffect(() => {
@@ -14,17 +15,9 @@ export default function Footer({ onOpenContact }) {
     return () => clearInterval(interval);
   }, []);
 
-  const scrollToSection = (id) => {
-    const element = document.getElementById(id);
-    if (element) {
-      const yOffset = -80;
-      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
-  };
-
   return (
     <footer
+      role="contentinfo"
       style={{
         backgroundColor: 'var(--bg-primary)',
         color: 'var(--text-primary)',
@@ -34,21 +27,24 @@ export default function Footer({ onOpenContact }) {
       }}
     >
       <div className="container">
-        {/* Top Split: Massive Brandmark + Links */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: '4rem', marginBottom: '6rem' }}>
+          {/* Brand & Mission Statement */}
           <div style={{ gridColumn: 'span 12', '@media (min-width: 1024px)': { gridColumn: 'span 6' } }}>
-            <h2
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontWeight: 800,
-                fontSize: 'clamp(4rem, 10vw, 11rem)',
-                lineHeight: 0.85,
-                letterSpacing: '-0.04em',
-                marginBottom: '1.5rem'
-              }}
-            >
-              SPARKL
-            </h2>
+            <Link to="/" style={{ textDecoration: 'none', color: 'inherit' }}>
+              <h2
+                style={{
+                  fontFamily: 'var(--font-display)',
+                  fontWeight: 800,
+                  fontSize: 'clamp(4rem, 10vw, 11rem)',
+                  lineHeight: 0.85,
+                  letterSpacing: '-0.04em',
+                  marginBottom: '1.5rem'
+                }}
+              >
+                SPARKL
+              </h2>
+            </Link>
+
             <p
               style={{
                 fontSize: 'clamp(1.2rem, 2.5vw, 1.8rem)',
@@ -72,50 +68,47 @@ export default function Footer({ onOpenContact }) {
             </div>
           </div>
 
+          {/* Nav & Socials */}
           <div style={{ gridColumn: 'span 12', '@media (min-width: 1024px)': { gridColumn: 'span 6' } }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: '2rem' }}>
-              {/* Navigation Column */}
               <div style={{ gridColumn: 'span 6' }}>
-                <h4 style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--text-tertiary)', marginBottom: '1.5rem' }}>
+                <h3 style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--text-tertiary)', marginBottom: '1.5rem' }}>
                   NAVIGATION
-                </h4>
-                <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                </h3>
+                <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '1rem', padding: 0 }}>
                   {[
-                    { name: 'Work', id: 'work' },
-                    { name: 'Services', id: 'services' },
-                    { name: 'About', id: 'about' },
-                    { name: 'Process', id: 'process' },
-                    { name: 'Contact', id: 'contact' },
+                    { name: 'Work Index', path: '/work' },
+                    { name: 'Services', path: '/services' },
+                    { name: 'About Studio', path: '/about' },
+                    { name: 'Start a Project', path: '/contact' },
                   ].map((link) => (
-                    <li key={link.id}>
-                      <button
-                        onClick={() => link.id === 'contact' ? onOpenContact() : scrollToSection(link.id)}
+                    <li key={link.path}>
+                      <Link
+                        to={link.path}
                         style={{
                           fontSize: '1.1rem',
                           fontWeight: 600,
                           textTransform: 'uppercase',
                           color: 'var(--text-primary)',
-                          cursor: 'pointer',
                           display: 'inline-flex',
                           alignItems: 'center',
-                          gap: '0.5rem'
+                          gap: '0.5rem',
+                          textDecoration: 'none'
                         }}
-                        className="footer-nav-link"
                       >
                         {link.name}
                         <ArrowUpRight size={14} color="var(--accent)" />
-                      </button>
+                      </Link>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              {/* Socials & Direct Contact Column */}
               <div style={{ gridColumn: 'span 6' }}>
-                <h4 style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--text-tertiary)', marginBottom: '1.5rem' }}>
+                <h3 style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--text-tertiary)', marginBottom: '1.5rem' }}>
                   CONNECT
-                </h4>
-                <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '2.5rem' }}>
+                </h3>
+                <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '2.5rem', padding: 0 }}>
                   {['Instagram', 'X', 'LinkedIn', 'Behance'].map((social) => (
                     <li key={social}>
                       <a
@@ -128,7 +121,8 @@ export default function Footer({ onOpenContact }) {
                           color: 'var(--text-primary)',
                           display: 'inline-flex',
                           alignItems: 'center',
-                          gap: '0.4rem'
+                          gap: '0.4rem',
+                          textDecoration: 'none'
                         }}
                       >
                         {social}
@@ -138,9 +132,9 @@ export default function Footer({ onOpenContact }) {
                   ))}
                 </ul>
 
-                <h4 style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--text-tertiary)', marginBottom: '0.5rem' }}>
-                  DIRECT EMAIL
-                </h4>
+                <h3 style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--text-tertiary)', marginBottom: '0.5rem' }}>
+                  DIRECT INQUIRIES
+                </h3>
                 <a
                   href="mailto:hello@sparkl.studio"
                   style={{
@@ -157,7 +151,7 @@ export default function Footer({ onOpenContact }) {
           </div>
         </div>
 
-        {/* Bottom Hairline Bar */}
+        {/* Hairline Footer Bar */}
         <div
           style={{
             paddingTop: '2.5rem',

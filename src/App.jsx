@@ -1,24 +1,30 @@
 import React, { useState, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Loader from './components/Loader';
 import Cursor from './components/Cursor';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import Marquee from './components/Marquee';
-import SelectedWork from './components/SelectedWork';
-import Services from './components/Services';
-import Statement from './components/Statement';
-import About from './components/About';
-import Process from './components/Process';
-import BigCTA from './components/BigCTA';
 import Footer from './components/Footer';
-import ContactModal from './components/ContactModal';
+
+import Home from './pages/Home';
+import WorkIndex from './pages/WorkIndex';
+import ProjectDetail from './pages/ProjectDetail';
+import ServicesPage from './pages/ServicesPage';
+import AboutPage from './pages/AboutPage';
+import ContactPage from './pages/ContactPage';
+
+// Scroll to top helper on page navigation
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
 
 export default function App() {
-  const [isContactOpen, setIsContactOpen] = useState(false);
   const [loadingFinished, setLoadingFinished] = useState(false);
 
   useEffect(() => {
-    // Set up Intersection Observer for fallback scroll reveal animations
     const observerCallback = (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -28,8 +34,8 @@ export default function App() {
     };
 
     const observerOptions = {
-      threshold: 0.15,
-      rootMargin: '0px 0px -50px 0px'
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
     };
 
     const observer = new IntersectionObserver(observerCallback, observerOptions);
@@ -42,33 +48,33 @@ export default function App() {
   }, [loadingFinished]);
 
   return (
-    <div style={{ position: 'relative', width: '100%', minHeight: '100vh', backgroundColor: 'var(--bg-primary)' }}>
-      {/* Page Load Curtain Animation */}
-      <Loader onComplete={() => setLoadingFinished(true)} />
+    <Router>
+      <ScrollToTop />
+      <div style={{ position: 'relative', width: '100%', minHeight: '100vh', backgroundColor: 'var(--bg-primary)' }}>
+        {/* Entrance Loader */}
+        <Loader onComplete={() => setLoadingFinished(true)} />
 
-      {/* Smooth Interactive Cursor */}
-      <Cursor />
+        {/* Custom Lerp Desktop Cursor */}
+        <Cursor />
 
-      {/* Navigation Bar */}
-      <Navbar onOpenContact={() => setIsContactOpen(true)} />
+        {/* Header Navigation */}
+        <Navbar />
 
-      {/* Main Page Content */}
-      <main style={{ opacity: loadingFinished ? 1 : 0, transition: 'opacity 0.6s ease' }}>
-        <Hero onOpenContact={() => setIsContactOpen(true)} />
-        <Marquee />
-        <SelectedWork />
-        <Services onOpenContact={() => setIsContactOpen(true)} />
-        <Statement />
-        <About onOpenContact={() => setIsContactOpen(true)} />
-        <Process />
-        <BigCTA onOpenContact={() => setIsContactOpen(true)} />
-      </main>
+        {/* Multi-Page Route View */}
+        <div style={{ opacity: loadingFinished ? 1 : 0, transition: 'opacity 0.6s ease' }}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/work" element={<WorkIndex />} />
+            <Route path="/work/:id" element={<ProjectDetail />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+          </Routes>
+        </div>
 
-      {/* Footer */}
-      <Footer onOpenContact={() => setIsContactOpen(true)} />
-
-      {/* Contact Modal / Section */}
-      <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
-    </div>
+        {/* Global Footer */}
+        <Footer />
+      </div>
+    </Router>
   );
 }

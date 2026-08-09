@@ -1,35 +1,37 @@
 import React, { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 
-export default function Navbar({ onOpenContact }) {
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 40) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      setScrolled(window.scrollY > 40);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const scrollToSection = (id) => {
+  // Close mobile drawer on route change
+  useEffect(() => {
     setMobileMenuOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      const yOffset = -80;
-      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
-  };
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
+  const navLinks = [
+    { name: 'Work', path: '/work' },
+    { name: 'Services', path: '/services' },
+    { name: 'About', path: '/about' },
+    { name: 'Contact', path: '/contact' },
+  ];
 
   return (
     <>
       <header
+        role="banner"
         style={{
           position: 'fixed',
           top: 0,
@@ -37,17 +39,17 @@ export default function Navbar({ onOpenContact }) {
           width: '100%',
           zIndex: 1000,
           transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-          padding: scrolled ? '1rem 0' : '2rem 0',
-          backgroundColor: scrolled ? 'rgba(245, 244, 240, 0.92)' : 'transparent',
+          padding: scrolled ? '1rem 0' : '2.25rem 0',
+          backgroundColor: scrolled ? 'rgba(245, 244, 240, 0.94)' : 'transparent',
           backdropFilter: scrolled ? 'blur(12px)' : 'none',
-          borderBottom: scrolled ? '1px solid rgba(13, 13, 13, 0.1)' : '1px solid transparent'
+          borderBottom: scrolled ? '1px solid rgba(13, 13, 13, 0.12)' : '1px solid transparent'
         }}
       >
         <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          {/* Left: Brand Logo */}
-          <a
-            href="#"
-            onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+          {/* Brand Logo */}
+          <Link
+            to="/"
+            aria-label="Sparkl Studio Home"
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -68,47 +70,38 @@ export default function Navbar({ onOpenContact }) {
               backgroundColor: 'var(--accent)',
               display: 'inline-block'
             }} />
-          </a>
+          </Link>
 
-          {/* Center Navigation Links (Desktop) */}
-          <nav
-            style={{
-              display: 'none',
-              alignItems: 'center',
-              gap: '2.5rem'
-            }}
-            className="desktop-nav"
-          >
-            {[
-              { name: 'Work', id: 'work' },
-              { name: 'Services', id: 'services' },
-              { name: 'About', id: 'about' },
-              { name: 'Process', id: 'process' },
-            ].map((link) => (
-              <button
-                key={link.id}
-                onClick={() => scrollToSection(link.id)}
-                style={{
-                  fontSize: '0.875rem',
-                  fontWeight: 600,
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                  color: 'var(--text-primary)',
-                  position: 'relative',
-                  padding: '0.25rem 0',
-                  cursor: 'pointer'
-                }}
-                className="nav-link-item"
-              >
-                {link.name}
-              </button>
-            ))}
+          {/* Desktop Navigation Links */}
+          <nav aria-label="Main Navigation" className="desktop-nav" style={{ display: 'none', alignItems: 'center', gap: '2.5rem' }}>
+            {navLinks.map((link) => {
+              const isActive = location.pathname === link.path || (link.path === '/work' && location.pathname.startsWith('/work'));
+              return (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  style={{
+                    fontSize: '0.85rem',
+                    fontWeight: 700,
+                    letterSpacing: '0.08em',
+                    textTransform: 'uppercase',
+                    color: isActive ? 'var(--accent)' : 'var(--text-primary)',
+                    position: 'relative',
+                    padding: '0.25rem 0',
+                    textDecoration: 'none'
+                  }}
+                  className="nav-link-item"
+                >
+                  {link.name}
+                </Link>
+              );
+            })}
           </nav>
 
-          {/* Right side CTA Button */}
+          {/* Action CTA Button */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <button
-              onClick={onOpenContact}
+            <Link
+              to="/contact"
               className="btn-primary"
               style={{
                 fontSize: '0.8rem',
@@ -118,12 +111,13 @@ export default function Navbar({ onOpenContact }) {
             >
               <span>Start a project</span>
               <ArrowUpRight size={16} />
-            </button>
+            </Link>
 
-            {/* Mobile Hamburger Toggle */}
+            {/* Mobile Toggle Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle Navigation"
+              aria-label="Toggle Main Navigation Menu"
+              aria-expanded={mobileMenuOpen}
               className="mobile-toggle"
               style={{
                 display: 'flex',
@@ -142,6 +136,9 @@ export default function Navbar({ onOpenContact }) {
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Navigation Menu"
           style={{
             position: 'fixed',
             inset: 0,
@@ -154,51 +151,38 @@ export default function Navbar({ onOpenContact }) {
             borderBottom: '1px solid var(--border-color)'
           }}
         >
-          <nav style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-            {[
-              { name: 'Work', id: 'work' },
-              { name: 'Services', id: 'services' },
-              { name: 'About', id: 'about' },
-              { name: 'Process', id: 'process' },
-              { name: 'Contact', id: 'contact' },
-            ].map((link, idx) => (
-              <button
-                key={link.id}
-                onClick={() => {
-                  if (link.id === 'contact') {
-                    setMobileMenuOpen(false);
-                    onOpenContact();
-                  } else {
-                    scrollToSection(link.id);
-                  }
-                }}
+          <nav aria-label="Mobile Navigation" style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+            {navLinks.map((link, idx) => (
+              <Link
+                key={link.path}
+                to={link.path}
+                onClick={() => setMobileMenuOpen(false)}
                 style={{
                   fontFamily: 'var(--font-display)',
                   fontSize: '2.5rem',
                   fontWeight: 800,
-                  textAlign: 'left',
                   textTransform: 'uppercase',
-                  color: 'var(--text-primary)',
+                  color: location.pathname === link.path ? 'var(--accent)' : 'var(--text-primary)',
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: 'space-between'
+                  justifyContent: 'space-between',
+                  textDecoration: 'none'
                 }}
               >
                 <span>0{idx + 1} — {link.name}</span>
                 <ArrowUpRight size={32} color="var(--accent)" />
-              </button>
+              </Link>
             ))}
           </nav>
 
           <div style={{ paddingTop: '2rem', borderTop: '1px solid var(--border-color)' }}>
             <p style={{ fontSize: '0.875rem', color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-              Sparkl Design Studio © 2026
+              Sparkl Studio © 2026
             </p>
           </div>
         </div>
       )}
 
-      {/* Inline styles for media query desktop nav visibility */}
       <style>{`
         @media (min-width: 768px) {
           .desktop-nav {

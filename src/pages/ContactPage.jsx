@@ -48,8 +48,8 @@ export default function ContactPage() {
                 <h2 style={{ fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-tertiary)', marginBottom: '0.5rem' }}>
                   DIRECT EMAIL INQUIRIES
                 </h2>
-                <a href="mailto:hello@sparkl.studio" style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)', textDecoration: 'none' }}>
-                  hello@sparkl.studio
+                <a href="mailto:studiosparkl@outlook.com" style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)', textDecoration: 'none' }}>
+                  studiosparkl@outlook.com
                 </a>
               </div>
             </div>

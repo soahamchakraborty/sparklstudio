@@ -44,6 +44,22 @@ export default function ContactPage() {
                 Have an ambitious brand, product, or digital project in mind? Tell us what you are building and we will respond within 24 hours.
               </p>
 
+              <div style={{ borderTop: '1px solid var(--border-color)', paddingTop: '2rem', marginBottom: '2rem' }}>
+                <h2 style={{ fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-tertiary)', marginBottom: '0.5rem' }}>
+                  SCHEDULE A CALL (CAL.COM)
+                </h2>
+                <a
+                  href="https://cal.com/soaham-chakraborty/studiosparkl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary"
+                  style={{ display: 'inline-flex', marginTop: '0.5rem' }}
+                >
+                  <span>Book Discovery Call</span>
+                  <ArrowUpRight size={18} />
+                </a>
+              </div>
+
               <div style={{ borderTop: '1px solid var(--border-color)', paddingTop: '2rem' }}>
                 <h2 style={{ fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-tertiary)', marginBottom: '0.5rem' }}>
                   DIRECT EMAIL INQUIRIES

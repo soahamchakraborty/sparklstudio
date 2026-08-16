@@ -77,28 +77,50 @@ export default function Footer() {
                 </h3>
                 <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '1rem', padding: 0 }}>
                   {[
-                    { name: 'Work Index', path: '/work' },
-                    { name: 'Services', path: '/services' },
-                    { name: 'About Studio', path: '/about' },
-                    { name: 'Start a Project', path: '/contact' },
+                    { name: 'Work Index', path: '/work', external: false },
+                    { name: 'Services', path: '/services', external: false },
+                    { name: 'About Studio', path: '/about', external: false },
+                    { name: 'Start a Project (Cal.com)', path: 'https://cal.com/soaham-chakraborty/studiosparkl', external: true },
+                    { name: 'Contact Brief', path: '/contact', external: false },
                   ].map((link) => (
-                    <li key={link.path}>
-                      <Link
-                        to={link.path}
-                        style={{
-                          fontSize: '1.1rem',
-                          fontWeight: 600,
-                          textTransform: 'uppercase',
-                          color: 'var(--text-primary)',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '0.5rem',
-                          textDecoration: 'none'
-                        }}
-                      >
-                        {link.name}
-                        <ArrowUpRight size={14} color="var(--accent)" />
-                      </Link>
+                    <li key={link.name}>
+                      {link.external ? (
+                        <a
+                          href={link.path}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            fontSize: '1.1rem',
+                            fontWeight: 600,
+                            textTransform: 'uppercase',
+                            color: 'var(--text-primary)',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.5rem',
+                            textDecoration: 'none'
+                          }}
+                        >
+                          {link.name}
+                          <ArrowUpRight size={14} color="var(--accent)" />
+                        </a>
+                      ) : (
+                        <Link
+                          to={link.path}
+                          style={{
+                            fontSize: '1.1rem',
+                            fontWeight: 600,
+                            textTransform: 'uppercase',
+                            color: 'var(--text-primary)',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.5rem',
+                            textDecoration: 'none'
+                          }}
+                        >
+                          {link.name}
+                          <ArrowUpRight size={14} color="var(--accent)" />
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -119,8 +141,8 @@ export default function Footer() {
   }}
 >
   {[
-    { name: 'Instagram', url: ' https://www.instagram.com/studiosparkl/' },
-    { name: 'LinkedIn', url: ' https://www.linkedin.com/company/sparklstudio/' },
+    { name: 'Instagram', url: 'https://www.instagram.com/studiosparkl/' },
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/company/sparklstudio/' },
     { name: 'Behance', url: 'https://www.behance.net/studiosparkl' }
   ].map((social) => (
     <li key={social.name}>

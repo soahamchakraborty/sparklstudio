@@ -145,10 +145,16 @@ export default function Hero() {
               <ArrowDownRight size={18} />
             </Link>
 
-            <Link to="/contact" className="btn-secondary" data-cursor="pointer">
+            <a
+              href="https://cal.com/soaham-chakraborty/studiosparkl"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+              data-cursor="pointer"
+            >
               <span>Start a project</span>
               <ArrowUpRight size={18} />
-            </Link>
+            </a>
           </div>
         </div>
       </div>

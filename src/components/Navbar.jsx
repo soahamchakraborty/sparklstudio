@@ -100,8 +100,10 @@ export default function Navbar() {
 
           {/* Action CTA Button */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <Link
-              to="/contact"
+            <a
+              href="https://cal.com/soaham-chakraborty/studiosparkl"
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn-primary"
               style={{
                 fontSize: '0.8rem',
@@ -111,7 +113,7 @@ export default function Navbar() {
             >
               <span>Start a project</span>
               <ArrowUpRight size={16} />
-            </Link>
+            </a>
 
             {/* Mobile Toggle Button */}
             <button

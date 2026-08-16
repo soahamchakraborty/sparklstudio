@@ -94,8 +94,10 @@ export default function BigCTA() {
           Tell us what you're working on. Let's make it look impossible to ignore.
         </p>
 
-        <Link
-          to="/contact"
+        <a
+          href="https://cal.com/soaham-chakraborty/studiosparkl"
+          target="_blank"
+          rel="noopener noreferrer"
           className="btn-primary"
           style={{
             backgroundColor: 'var(--bg-primary)',
@@ -107,7 +109,7 @@ export default function BigCTA() {
         >
           <span>Start a project</span>
           <ArrowUpRight size={22} color="var(--accent)" />
-        </Link>
+        </a>
       </div>
     </section>
   );

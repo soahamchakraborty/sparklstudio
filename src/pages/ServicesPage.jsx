@@ -28,10 +28,15 @@ export default function ServicesPage() {
               <p style={{ fontSize: '1.25rem', color: 'var(--text-primary)', lineHeight: 1.5, marginBottom: '1.5rem' }}>
                 We operate at the intersection of brand strategy, visual design, and technology. We don’t deliver generic assets; we craft coherent visual systems.
               </p>
-              <Link to="/contact" className="btn-primary">
+              <a
+                href="https://cal.com/soaham-chakraborty/studiosparkl"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+              >
                 <span>Start a project</span>
                 <ArrowUpRight size={18} />
-              </Link>
+              </a>
             </div>
           </div>
 

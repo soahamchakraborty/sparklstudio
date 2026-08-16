@@ -32,10 +32,15 @@ export default function About({ onOpenContact }) {
               We work at the intersection of strategy, design and technology — turning rough ideas into brands, visuals and experiences people remember.
             </p>
 
-            <button onClick={onOpenContact} className="btn-primary">
+            <a
+              href="https://cal.com/soaham-chakraborty/studiosparkl"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary"
+            >
               <span>Work with us</span>
               <ArrowUpRight size={18} />
-            </button>
+            </a>
           </div>
         </div>
 

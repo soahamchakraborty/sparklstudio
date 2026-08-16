@@ -174,14 +174,17 @@ export default function Services({ onOpenContact }) {
                         <p style={{ fontSize: '1.25rem', color: 'var(--text-primary)', fontWeight: 500, lineHeight: 1.6 }}>
                           {service.summary}
                         </p>
-                        <button
-                          onClick={(e) => { e.stopPropagation(); onOpenContact(); }}
+                        <a
+                          href="https://cal.com/soaham-chakraborty/studiosparkl"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
                           className="btn-primary"
-                          style={{ marginTop: '2rem', fontSize: '0.85rem' }}
+                          style={{ marginTop: '2rem', fontSize: '0.85rem', display: 'inline-flex' }}
                         >
                           <span>Request {service.title}</span>
                           <ArrowUpRight size={16} />
-                        </button>
+                        </a>
                       </div>
 
                       <div style={{ gridColumn: 'span 12', '@media (min-width: 768px)': { gridColumn: 'span 6' } }}>

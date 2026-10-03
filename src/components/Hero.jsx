@@ -26,11 +26,10 @@ export default function Hero() {
       time += 0.012;
       ctx.clearRect(0, 0, width, height);
 
-      // Crisp subtle Swiss grid lines
       ctx.strokeStyle = 'rgba(13, 13, 13, 0.04)';
       ctx.lineWidth = 1;
 
-      const gridSize = 48;
+      const gridSize = width < 768 ? 32 : 48;
       for (let x = 0; x < width; x += gridSize) {
         ctx.beginPath();
         ctx.moveTo(x, 0);
@@ -60,9 +59,9 @@ export default function Hero() {
       aria-label="Studio Introduction"
       style={{
         position: 'relative',
-        minHeight: '92vh',
-        paddingTop: '9.5rem',
-        paddingBottom: '5rem',
+        minHeight: '85vh',
+        paddingTop: 'clamp(7rem, 15vh, 10rem)',
+        paddingBottom: '3.5rem',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
@@ -80,15 +79,15 @@ export default function Hero() {
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '0.75rem',
-              padding: '0.4rem 0.9rem',
+              gap: '0.6rem',
+              padding: '0.35rem 0.75rem',
               backgroundColor: 'var(--bg-secondary)',
               border: '1px solid var(--border-color)',
-              fontSize: '0.75rem',
+              fontSize: '0.7rem',
               fontWeight: 700,
-              letterSpacing: '0.12em',
+              letterSpacing: '0.1em',
               textTransform: 'uppercase',
-              marginBottom: '2.5rem'
+              marginBottom: '1.75rem'
             }}
           >
             <span style={{ width: '6px', height: '6px', backgroundColor: 'var(--accent)', borderRadius: '50%' }} />
@@ -97,12 +96,14 @@ export default function Hero() {
 
           <h1
             style={{
-              fontSize: 'clamp(3.2rem, 7.8vw, 8.5rem)',
-              lineHeight: 0.92,
+              fontSize: 'clamp(2.5rem, 7.5vw, 8rem)',
+              lineHeight: 0.94,
               letterSpacing: '-0.04em',
               maxWidth: '1200px',
               color: 'var(--text-primary)',
-              marginBottom: '2.5rem'
+              marginBottom: '2rem',
+              wordBreak: 'break-word',
+              overflowWrap: 'break-word'
             }}
           >
             WE MAKE<br />
@@ -115,27 +116,25 @@ export default function Hero() {
         </div>
 
         <div
+          className="grid-12"
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(12, 1fr)',
-            gap: '2rem',
             alignItems: 'end',
-            paddingTop: '2rem',
+            paddingTop: '1.75rem',
             borderTop: '1px solid var(--border-color)'
           }}
         >
-          <div style={{ gridColumn: 'span 12', '@media (min-width: 768px)': { gridColumn: 'span 7' } }}>
-            <p style={{ fontSize: 'clamp(1.1rem, 1.8vw, 1.4rem)', color: 'var(--text-primary)', maxWidth: '640px', fontWeight: 400, margin: 0 }}>
+          <div className="col-12 col-md-7">
+            <p style={{ fontSize: 'clamp(1rem, 2vw, 1.35rem)', color: 'var(--text-primary)', maxWidth: '640px', fontWeight: 400, margin: 0 }}>
               Sparkl is a design studio building identities, visuals and digital experiences for ambitious people and companies.
             </p>
           </div>
 
           <div
+            className="col-12 col-md-5"
             style={{
-              gridColumn: 'span 12',
               display: 'flex',
               flexWrap: 'wrap',
-              gap: '1rem',
+              gap: '0.75rem',
               alignItems: 'center',
               justifyContent: 'flex-start'
             }}

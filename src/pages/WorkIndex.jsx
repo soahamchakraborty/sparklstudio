@@ -18,42 +18,43 @@ export default function WorkIndex() {
         description="Explore selected brand identities, visual systems, digital platforms, and creative direction built by Sparkl design studio."
         path="/work"
       />
-      <main id="main-content" style={{ paddingTop: '9rem', paddingBottom: '8rem' }}>
+      <main id="main-content" style={{ paddingTop: 'clamp(7rem, 15vh, 9.5rem)', paddingBottom: '6rem' }}>
         <div className="container">
           {/* Header */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: '2rem', marginBottom: '4rem', alignItems: 'end' }}>
-            <div style={{ gridColumn: 'span 12', '@media (min-width: 768px)': { gridColumn: 'span 8' } }}>
-              <div style={{ fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.12em', color: 'var(--accent)', textTransform: 'uppercase', marginBottom: '1rem' }}>
+          <div className="grid-12" style={{ marginBottom: '3.5rem', alignItems: 'end' }}>
+            <div className="col-12 col-md-8">
+              <div style={{ fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.12em', color: 'var(--accent)', textTransform: 'uppercase', marginBottom: '0.75rem' }}>
                 INDEX // PORTFOLIO
               </div>
-              <h1 style={{ fontSize: 'clamp(3rem, 7vw, 7.5rem)', lineHeight: 0.92, textTransform: 'uppercase' }}>
+              <h1 style={{ fontSize: 'clamp(2.5rem, 6.5vw, 7.5rem)', lineHeight: 0.92, textTransform: 'uppercase' }}>
                 SELECTED<br />WORK
               </h1>
             </div>
-            <div style={{ gridColumn: 'span 12', '@media (min-width: 768px)': { gridColumn: 'span 4' } }}>
-              <p style={{ fontSize: '1.2rem', color: 'var(--text-secondary)' }}>
+            <div className="col-12 col-md-4">
+              <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', margin: 0 }}>
                 A curated selection of visual identities, digital platforms, and art direction built with intent.
               </p>
             </div>
           </div>
 
           {/* Discipline Filters */}
-          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '4rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '1.5rem' }}>
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '3.5rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '1.25rem' }}>
             {['ALL', 'BRANDING', 'DIGITAL', 'MOTION'].map((discipline) => (
               <button
                 key={discipline}
                 onClick={() => setActiveFilter(discipline)}
                 style={{
-                  padding: '0.6rem 1.25rem',
+                  padding: '0.5rem 1rem',
                   backgroundColor: activeFilter === discipline ? 'var(--text-primary)' : 'var(--bg-secondary)',
                   color: activeFilter === discipline ? 'var(--bg-primary)' : 'var(--text-primary)',
-                  fontSize: '0.85rem',
+                  fontSize: '0.8rem',
                   fontWeight: 700,
                   letterSpacing: '0.08em',
                   textTransform: 'uppercase',
                   border: '1px solid var(--border-color)',
                   cursor: 'pointer',
-                  transition: 'all 0.3s ease'
+                  transition: 'all 0.3s ease',
+                  minHeight: '40px'
                 }}
               >
                 {discipline}
@@ -62,15 +63,11 @@ export default function WorkIndex() {
           </div>
 
           {/* Asymmetric Portfolio Grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: '4rem 2.5rem' }}>
+          <div className="grid-12" style={{ rowGap: '3.5rem' }}>
             {filteredProjects.map((project, index) => (
               <article
                 key={project.id}
-                style={{
-                  gridColumn: index % 3 === 0 ? 'span 12' : index % 3 === 1 ? 'span 7' : 'span 5',
-                  '@media (max-width: 1024px)': { gridColumn: 'span 12' }
-                }}
-                className="project-archive-item"
+                className={`col-12 ${index % 3 === 0 ? 'col-lg-12' : index % 3 === 1 ? 'col-lg-7' : 'col-lg-5'} project-archive-item`}
               >
                 <Link to={`/work/${project.id}`} data-cursor="view" data-cursor-text="VIEW" style={{ textDecoration: 'none', color: 'inherit' }}>
                   <div
@@ -80,7 +77,7 @@ export default function WorkIndex() {
                       aspectRatio: index % 2 === 0 ? '16/10' : '4/3',
                       backgroundColor: 'var(--bg-secondary)',
                       overflow: 'hidden',
-                      marginBottom: '1.5rem',
+                      marginBottom: '1.25rem',
                       border: '1px solid var(--border-color)'
                     }}
                   >
@@ -100,14 +97,14 @@ export default function WorkIndex() {
                     <div
                       style={{
                         position: 'absolute',
-                        top: '1.5rem',
-                        left: '1.5rem',
-                        padding: '0.4rem 0.8rem',
+                        top: '1rem',
+                        left: '1rem',
+                        padding: '0.35rem 0.7rem',
                         backgroundColor: 'var(--text-primary)',
                         color: 'var(--bg-primary)',
                         fontFamily: 'var(--font-display)',
                         fontWeight: 800,
-                        fontSize: '0.85rem'
+                        fontSize: '0.8rem'
                       }}
                     >
                       {project.num}
@@ -117,10 +114,10 @@ export default function WorkIndex() {
                       className="arrow-badge"
                       style={{
                         position: 'absolute',
-                        bottom: '1.5rem',
-                        right: '1.5rem',
-                        width: '48px',
-                        height: '48px',
+                        bottom: '1rem',
+                        right: '1rem',
+                        width: '42px',
+                        height: '42px',
                         backgroundColor: 'var(--bg-primary)',
                         color: 'var(--text-primary)',
                         display: 'flex',
@@ -129,15 +126,15 @@ export default function WorkIndex() {
                         transition: 'transform 0.4s var(--ease-out-expo), background-color 0.3s ease, color 0.3s ease'
                       }}
                     >
-                      <ArrowUpRight size={22} />
+                      <ArrowUpRight size={20} />
                     </div>
                   </div>
 
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '0.5rem' }}>
                     <h2
                       className="project-title"
                       style={{
-                        fontSize: 'clamp(1.8rem, 3.5vw, 3rem)',
+                        fontSize: 'clamp(1.6rem, 3.5vw, 2.75rem)',
                         textTransform: 'uppercase',
                         margin: 0,
                         transition: 'color 0.3s ease'
@@ -145,16 +142,16 @@ export default function WorkIndex() {
                     >
                       {project.title}
                     </h2>
-                    <span style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-tertiary)' }}>
+                    <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-tertiary)' }}>
                       {project.year}
                     </span>
                   </div>
 
-                  <p style={{ fontSize: '0.85rem', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 700, marginTop: '0.4rem' }}>
+                  <p style={{ fontSize: '0.8rem', color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 700, marginTop: '0.3rem' }}>
                     {project.category}
                   </p>
 
-                  <p style={{ marginTop: '0.75rem', fontSize: '1.05rem', color: 'var(--text-secondary)', maxWidth: '640px' }}>
+                  <p style={{ marginTop: '0.65rem', fontSize: '1rem', color: 'var(--text-secondary)', maxWidth: '640px' }}>
                     {project.summary}
                   </p>
                 </Link>

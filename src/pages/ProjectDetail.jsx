@@ -24,7 +24,7 @@ export default function ProjectDetail() {
         path={`/work/${project.id}`}
         ogImage={project.image}
       />
-      <main id="main-content" style={{ paddingTop: '9rem', paddingBottom: '8rem' }}>
+      <main id="main-content" style={{ paddingTop: 'clamp(7rem, 15vh, 9.5rem)', paddingBottom: '6rem' }}>
         <article className="container">
           {/* Back Navigation */}
           <Link
@@ -32,14 +32,14 @@ export default function ProjectDetail() {
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '0.5rem',
-              fontSize: '0.85rem',
+              gap: '0.4rem',
+              fontSize: '0.8rem',
               fontWeight: 700,
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
               color: 'var(--text-secondary)',
               textDecoration: 'none',
-              marginBottom: '3rem'
+              marginBottom: '2rem'
             }}
           >
             <ArrowLeft size={16} />
@@ -47,23 +47,23 @@ export default function ProjectDetail() {
           </Link>
 
           {/* Header & Meta */}
-          <div style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: '3rem', marginBottom: '4rem' }}>
-            <div style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--accent)', textTransform: 'uppercase', marginBottom: '1rem' }}>
+          <div style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: '2.5rem', marginBottom: '3rem' }}>
+            <div style={{ fontSize: '0.8rem', fontWeight: 800, color: 'var(--accent)', textTransform: 'uppercase', marginBottom: '0.75rem' }}>
               CASE STUDY // {project.num}
             </div>
 
-            <h1 style={{ fontSize: 'clamp(3.5rem, 8vw, 8rem)', lineHeight: 0.9, textTransform: 'uppercase', marginBottom: '1.5rem' }}>
+            <h1 style={{ fontSize: 'clamp(2.8rem, 7vw, 7.5rem)', lineHeight: 0.9, textTransform: 'uppercase', marginBottom: '1.25rem', wordBreak: 'break-word' }}>
               {project.title}
             </h1>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: '2rem', alignItems: 'end' }}>
-              <div style={{ gridColumn: 'span 12', '@media (min-width: 768px)': { gridColumn: 'span 8' } }}>
-                <p style={{ fontSize: 'clamp(1.2rem, 2vw, 1.6rem)', color: 'var(--text-primary)', lineHeight: 1.5, margin: 0 }}>
+            <div className="grid-12" style={{ alignItems: 'end' }}>
+              <div className="col-12 col-md-8">
+                <p style={{ fontSize: 'clamp(1.1rem, 2vw, 1.5rem)', color: 'var(--text-primary)', lineHeight: 1.5, margin: 0 }}>
                   {project.summary}
                 </p>
               </div>
-              <div style={{ gridColumn: 'span 12', '@media (min-width: 768px)': { gridColumn: 'span 4' }, textAlign: 'right' }}>
-                <span style={{ fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 700, color: 'var(--text-tertiary)' }}>
+              <div className="col-12 col-md-4" style={{ textAlign: 'left' }}>
+                <span style={{ fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 700, color: 'var(--text-tertiary)' }}>
                   DISCIPLINE: {project.category}
                 </span>
               </div>
@@ -71,7 +71,7 @@ export default function ProjectDetail() {
           </div>
 
           {/* Main Hero Visual */}
-          <div style={{ width: '100%', aspectRatio: '16/9', overflow: 'hidden', marginBottom: '5rem', border: '1px solid var(--border-color)' }}>
+          <div style={{ width: '100%', aspectRatio: '16/9', overflow: 'hidden', marginBottom: '4rem', border: '1px solid var(--border-color)' }}>
             <img
               src={project.image}
               alt={`${project.title} flagship project visual`}
@@ -80,51 +80,49 @@ export default function ProjectDetail() {
           </div>
 
           {/* Challenge & Solution Grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: '4rem', marginBottom: '6rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '6rem' }}>
-            <div style={{ gridColumn: 'span 12', '@media (min-width: 768px)': { gridColumn: 'span 6' } }}>
-              <h2 style={{ fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-tertiary)', marginBottom: '1.5rem' }}>
+          <div className="grid-12" style={{ marginBottom: '4rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '4rem' }}>
+            <div className="col-12 col-md-6">
+              <h2 style={{ fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-tertiary)', marginBottom: '1rem' }}>
                 01 // THE CHALLENGE
               </h2>
-              <p style={{ fontSize: '1.2rem', color: 'var(--text-primary)', lineHeight: 1.6 }}>
+              <p style={{ fontSize: '1.1rem', color: 'var(--text-primary)', lineHeight: 1.6, margin: 0 }}>
                 {project.challenge}
               </p>
             </div>
 
-            <div style={{ gridColumn: 'span 12', '@media (min-width: 768px)': { gridColumn: 'span 6' } }}>
-              <h2 style={{ fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--accent)', marginBottom: '1.5rem' }}>
+            <div className="col-12 col-md-6">
+              <h2 style={{ fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--accent)', marginBottom: '1rem' }}>
                 02 // THE STRATEGY & EXECUTION
               </h2>
-              <p style={{ fontSize: '1.2rem', color: 'var(--text-primary)', lineHeight: 1.6 }}>
+              <p style={{ fontSize: '1.1rem', color: 'var(--text-primary)', lineHeight: 1.6, margin: 0 }}>
                 {project.solution}
               </p>
             </div>
           </div>
 
           {/* Deliverables List */}
-          <div style={{ marginBottom: '6rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '6rem' }}>
-            <h2 style={{ fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-tertiary)', marginBottom: '2rem' }}>
+          <div style={{ marginBottom: '4rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '4rem' }}>
+            <h2 style={{ fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-tertiary)', marginBottom: '1.5rem' }}>
               SYSTEM DELIVERABLES
             </h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: '1.5rem' }}>
+            <div className="grid-12">
               {project.deliverables.map((item, idx) => (
                 <div
                   key={idx}
+                  className="col-12 col-md-6 col-lg-3"
                   style={{
-                    gridColumn: 'span 12',
-                    '@media (min-width: 768px)': { gridColumn: 'span 6' },
-                    '@media (min-width: 1024px)': { gridColumn: 'span 3' },
-                    padding: '1.5rem',
+                    padding: '1.25rem',
                     backgroundColor: 'var(--bg-secondary)',
                     border: '1px solid var(--border-color)',
-                    fontSize: '1rem',
+                    fontSize: '0.9rem',
                     fontWeight: 700,
                     textTransform: 'uppercase',
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '0.75rem'
+                    gap: '0.6rem'
                   }}
                 >
-                  <span style={{ width: '6px', height: '6px', backgroundColor: 'var(--accent)', borderRadius: '50%' }} />
+                  <span style={{ width: '5px', height: '5px', backgroundColor: 'var(--accent)', borderRadius: '50%' }} />
                   {item}
                 </div>
               ))}
@@ -132,16 +130,16 @@ export default function ProjectDetail() {
           </div>
 
           {/* Project Gallery */}
-          <div style={{ marginBottom: '8rem' }}>
-            <h2 style={{ fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-tertiary)', marginBottom: '3rem' }}>
+          <div style={{ marginBottom: '5rem' }}>
+            <h2 style={{ fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--text-tertiary)', marginBottom: '2rem' }}>
               VISUAL SYSTEM ARCHIVE
             </h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: '2rem' }}>
+            <div className="grid-12">
               {project.gallery.map((imgUrl, i) => (
                 <div
                   key={i}
+                  className={i === 0 ? 'col-12' : 'col-12 col-md-6'}
                   style={{
-                    gridColumn: i === 0 ? 'span 12' : 'span 6',
                     aspectRatio: i === 0 ? '16/9' : '4/3',
                     overflow: 'hidden',
                     border: '1px solid var(--border-color)'
@@ -158,15 +156,15 @@ export default function ProjectDetail() {
           </div>
 
           {/* Next / Prev Navigation */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '4rem', borderTop: '1px solid var(--border-color)' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.5rem', paddingTop: '3rem', borderTop: '1px solid var(--border-color)' }}>
             <Link
               to={`/work/${prevProject.id}`}
               style={{ textDecoration: 'none', color: 'inherit', textAlign: 'left' }}
             >
-              <span style={{ fontSize: '0.8rem', color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+              <span style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                 PREVIOUS PROJECT
               </span>
-              <h3 style={{ fontSize: '1.75rem', margin: 0, textTransform: 'uppercase' }}>
+              <h3 style={{ fontSize: '1.35rem', margin: 0, textTransform: 'uppercase' }}>
                 ← {prevProject.title}
               </h3>
             </Link>
@@ -175,10 +173,10 @@ export default function ProjectDetail() {
               to={`/work/${nextProject.id}`}
               style={{ textDecoration: 'none', color: 'inherit', textAlign: 'right' }}
             >
-              <span style={{ fontSize: '0.8rem', color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+              <span style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                 NEXT PROJECT
               </span>
-              <h3 style={{ fontSize: '1.75rem', margin: 0, textTransform: 'uppercase', color: 'var(--accent)' }}>
+              <h3 style={{ fontSize: '1.35rem', margin: 0, textTransform: 'uppercase', color: 'var(--accent)' }}>
                 {nextProject.title} →
               </h3>
             </Link>

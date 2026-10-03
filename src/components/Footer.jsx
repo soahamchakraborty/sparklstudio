@@ -21,24 +21,24 @@ export default function Footer() {
       style={{
         backgroundColor: 'var(--bg-primary)',
         color: 'var(--text-primary)',
-        paddingTop: '8rem',
-        paddingBottom: '3rem',
+        paddingTop: '5rem',
+        paddingBottom: '2.5rem',
         borderTop: '1px solid var(--border-color)'
       }}
     >
       <div className="container">
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: '4rem', marginBottom: '6rem' }}>
+        <div className="grid-12" style={{ marginBottom: '4.5rem' }}>
           {/* Brand & Mission Statement */}
-          <div style={{ gridColumn: 'span 12', '@media (min-width: 1024px)': { gridColumn: 'span 6' } }}>
+          <div className="col-12 col-lg-6">
             <Link to="/" style={{ textDecoration: 'none', color: 'inherit' }}>
               <h2
                 style={{
                   fontFamily: 'var(--font-display)',
                   fontWeight: 800,
-                  fontSize: 'clamp(4rem, 10vw, 11rem)',
+                  fontSize: 'clamp(3.5rem, 9vw, 10rem)',
                   lineHeight: 0.85,
                   letterSpacing: '-0.04em',
-                  marginBottom: '1.5rem'
+                  marginBottom: '1.25rem'
                 }}
               >
                 SPARKL
@@ -47,20 +47,20 @@ export default function Footer() {
 
             <p
               style={{
-                fontSize: 'clamp(1.2rem, 2.5vw, 1.8rem)',
+                fontSize: 'clamp(1.1rem, 2.2vw, 1.6rem)',
                 fontFamily: 'var(--font-display)',
                 fontWeight: 700,
                 color: 'var(--text-primary)',
                 textTransform: 'uppercase',
                 letterSpacing: '-0.02em',
-                marginBottom: '2rem'
+                marginBottom: '1.75rem'
               }}
             >
               DESIGN FOR THE <span className="editorial-italic" style={{ color: 'var(--accent)', fontWeight: 400 }}>BOLD & CURIOUS.</span>
             </p>
 
             {/* Timezone Clock Widget */}
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '1rem', padding: '0.6rem 1.25rem', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)', fontSize: '0.85rem', fontWeight: 700 }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', padding: '0.5rem 1rem', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)', fontSize: '0.8rem', fontWeight: 700, flexWrap: 'wrap' }}>
               <span style={{ width: '8px', height: '8px', backgroundColor: 'var(--accent)', borderRadius: '50%' }} />
               <span>PARIS / NEW YORK / TOKYO</span>
               <span style={{ color: 'var(--text-tertiary)' }}>•</span>
@@ -69,13 +69,13 @@ export default function Footer() {
           </div>
 
           {/* Nav & Socials */}
-          <div style={{ gridColumn: 'span 12', '@media (min-width: 1024px)': { gridColumn: 'span 6' } }}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: '2rem' }}>
-              <div style={{ gridColumn: 'span 6' }}>
-                <h3 style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--text-tertiary)', marginBottom: '1.5rem' }}>
+          <div className="col-12 col-lg-6">
+            <div className="grid-12">
+              <div className="col-6 col-md-6">
+                <h3 style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--text-tertiary)', marginBottom: '1.25rem' }}>
                   NAVIGATION
                 </h3>
-                <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '1rem', padding: 0 }}>
+                <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.85rem', padding: 0 }}>
                   {[
                     { name: 'Work Index', path: '/work', external: false },
                     { name: 'Services', path: '/services', external: false },
@@ -90,13 +90,13 @@ export default function Footer() {
                           target="_blank"
                           rel="noopener noreferrer"
                           style={{
-                            fontSize: '1.1rem',
+                            fontSize: '1rem',
                             fontWeight: 600,
                             textTransform: 'uppercase',
                             color: 'var(--text-primary)',
                             display: 'inline-flex',
                             alignItems: 'center',
-                            gap: '0.5rem',
+                            gap: '0.4rem',
                             textDecoration: 'none'
                           }}
                         >
@@ -107,13 +107,13 @@ export default function Footer() {
                         <Link
                           to={link.path}
                           style={{
-                            fontSize: '1.1rem',
+                            fontSize: '1rem',
                             fontWeight: 600,
                             textTransform: 'uppercase',
                             color: 'var(--text-primary)',
                             display: 'inline-flex',
                             alignItems: 'center',
-                            gap: '0.5rem',
+                            gap: '0.4rem',
                             textDecoration: 'none'
                           }}
                         >
@@ -126,57 +126,50 @@ export default function Footer() {
                 </ul>
               </div>
 
-              <div style={{ gridColumn: 'span 6' }}>
-                <h3 style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--text-tertiary)', marginBottom: '1.5rem' }}>
+              <div className="col-6 col-md-6">
+                <h3 style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--text-tertiary)', marginBottom: '1.25rem' }}>
                   CONNECT
                 </h3>
-                <ul
-  style={{
-    listStyle: 'none',
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '1rem',
-    marginBottom: '2.5rem',
-    padding: 0
-  }}
->
-  {[
-    { name: 'Instagram', url: 'https://www.instagram.com/studiosparkl/' },
-    { name: 'LinkedIn', url: 'https://www.linkedin.com/company/sparklstudio/' },
-    { name: 'Behance', url: 'https://www.behance.net/studiosparkl' }
-  ].map((social) => (
-    <li key={social.name}>
-      <a
-        href={social.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        style={{
-          fontSize: '1.1rem',
-          fontWeight: 600,
-          textTransform: 'uppercase',
-          color: 'var(--text-primary)',
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.4rem',
-          textDecoration: 'none'
-        }}
-      >
-        {social.name}
-      </a>
-    </li>
-  ))}
-</ul>
+                <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.85rem', marginBottom: '2rem', padding: 0 }}>
+                  {[
+                    { name: 'Instagram', url: 'https://www.instagram.com/studiosparkl/' },
+                    { name: 'LinkedIn', url: 'https://www.linkedin.com/company/sparklstudio/' },
+                    { name: 'Behance', url: 'https://www.behance.net/studiosparkl' }
+                  ].map((social) => (
+                    <li key={social.name}>
+                      <a
+                        href={social.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                          fontSize: '1rem',
+                          fontWeight: 600,
+                          textTransform: 'uppercase',
+                          color: 'var(--text-primary)',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.4rem',
+                          textDecoration: 'none'
+                        }}
+                      >
+                        {social.name}
+                        <ArrowUpRight size={14} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
 
-                <h3 style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--text-tertiary)', marginBottom: '0.5rem' }}>
+                <h3 style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--text-tertiary)', marginBottom: '0.4rem' }}>
                   DIRECT INQUIRIES
                 </h3>
                 <a
                   href="mailto:studiosparkl@outlook.com"
                   style={{
-                    fontSize: '1.2rem',
+                    fontSize: '1.05rem',
                     fontWeight: 700,
                     color: 'var(--accent)',
-                    textDecoration: 'none'
+                    textDecoration: 'none',
+                    wordBreak: 'break-all'
                   }}
                 >
                   studiosparkl@outlook.com
@@ -189,14 +182,14 @@ export default function Footer() {
         {/* Hairline Footer Bar */}
         <div
           style={{
-            paddingTop: '2.5rem',
+            paddingTop: '2rem',
             borderTop: '1px solid var(--border-color)',
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
             justifyContent: 'space-between',
             gap: '1rem',
-            fontSize: '0.875rem',
+            fontSize: '0.8rem',
             color: 'var(--text-secondary)'
           }}
         >
@@ -204,7 +197,7 @@ export default function Footer() {
             © 2026 Sparkl Studio. Independent design studio.
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 600, color: 'var(--text-primary)' }}>
             <span>Made with intent.</span>
             <span style={{ width: '6px', height: '6px', backgroundColor: 'var(--accent)', borderRadius: '50%' }} />
           </div>

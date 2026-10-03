@@ -25,53 +25,50 @@ export default function Process() {
   ];
 
   return (
-    <section id="process" style={{ padding: '8rem 0', borderBottom: '1px solid var(--border-color)' }}>
+    <section id="process" className="section-padding" style={{ borderBottom: '1px solid var(--border-color)' }}>
       <div className="container">
         {/* Section Header */}
-        <div style={{ marginBottom: '5rem' }}>
-          <div style={{ fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.12em', color: 'var(--accent)', textTransform: 'uppercase', marginBottom: '1rem' }}>
+        <div style={{ marginBottom: '3.5rem' }}>
+          <div style={{ fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.12em', color: 'var(--accent)', textTransform: 'uppercase', marginBottom: '0.75rem' }}>
             05 // HOW WE WORK
           </div>
-          <h2 style={{ fontSize: 'clamp(2.5rem, 5vw, 5.5rem)', lineHeight: 0.95, textTransform: 'uppercase' }}>
+          <h2 style={{ fontSize: 'clamp(2.2rem, 5vw, 5.5rem)', lineHeight: 0.95, textTransform: 'uppercase' }}>
             OUR PROCESS
           </h2>
         </div>
 
-        {/* 4-Step Minimal Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: '2rem' }}>
-          {steps.map((step, idx) => (
+        {/* 4-Step Grid */}
+        <div className="grid-12">
+          {steps.map((step) => (
             <div
               key={step.number}
+              className="col-12 col-md-6 col-lg-3 process-step-item"
               style={{
-                gridColumn: 'span 12',
-                '@media (min-width: 768px)': { gridColumn: 'span 6' },
-                '@media (min-width: 1024px)': { gridColumn: 'span 3' },
-                padding: '2.5rem 1.5rem',
+                padding: '1.75rem 1.25rem',
                 borderLeft: '1px solid var(--border-color)',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
                 position: 'relative'
               }}
-              className="process-step-item"
             >
               <div>
                 <div
                   style={{
                     fontFamily: 'var(--font-display)',
                     fontWeight: 800,
-                    fontSize: '2.5rem',
+                    fontSize: '2rem',
                     color: 'var(--accent)',
-                    marginBottom: '2rem'
+                    marginBottom: '1.25rem'
                   }}
                 >
                   {step.number}
                 </div>
-                <h3 style={{ fontSize: '1.75rem', marginBottom: '1rem', textTransform: 'uppercase' }}>
+                <h3 style={{ fontSize: '1.5rem', marginBottom: '0.75rem', textTransform: 'uppercase' }}>
                   {step.title}
                 </h3>
               </div>
-              <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+              <p style={{ fontSize: '0.95rem', color: 'var(--text-secondary)', lineHeight: 1.5, margin: 0 }}>
                 {step.description}
               </p>
             </div>

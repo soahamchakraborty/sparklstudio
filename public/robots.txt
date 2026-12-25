@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sparkl.studio/sitemap.xml
+Sitemap: https://studiosparkl.in/sitemap.xml

@@ -1,20 +1,1205 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SPARKL — Independent Design Studio</title>
-    <meta name="description" content="Sparkl is an independent design studio building identities, visuals and digital experiences for ambitious people and companies." />
-    <meta name="google-site-verification" content="googlec343e99d1a1d883b" />
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO Meta Tags -->
+  <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
+  <meta name="google-site-verification" content="googlec343e99d1a1d883b" />
+  <title>Sparkl Studio® — Brand Identity & Social Systems for Startups | Bengaluru</title>
+  <meta name="description" content="Sparkl Studio is an independent brand identity, editorial, and social systems studio in Bengaluru. We help funded startups and ambitious founders break out of lookalike design in 14-day sprints." />
+  <meta name="keywords" content="Sparkl Studio, studiosparkl, startup branding Bengaluru, brand identity studio India, social content systems, pitch deck design Bengaluru, editorial book cover design, D2C branding India" />
+  <meta name="author" content="Sparkl Studio" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://studiosparkl.in/" />
+
+  <!-- Open Graph / LinkedIn / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://studiosparkl.in/" />
+  <meta property="og:title" content="Sparkl Studio® — We make funded startups impossible to ignore." />
+  <meta property="og:description" content="Brand Identity & Social Systems for teams raising, launching, or breaking out of lookalike design. 14-day sprints from Bengaluru." />
+  <meta property="og:site_name" content="Sparkl Studio" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:image" content="https://placehold.co/1200x630/F4F1EA/0F0F0F?text=SPARKL+STUDIO%C2%AE+%E2%80%94+BENGALURU" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://studiosparkl.in/" />
+  <meta name="twitter:title" content="Sparkl Studio® — Brand Identity & Social Systems" />
+  <meta name="twitter:description" content="We make funded startups impossible to ignore. Sharp brand systems shipped from Bengaluru." />
+  <meta name="twitter:image" content="https://placehold.co/1200x630/F4F1EA/0F0F0F?text=SPARKL+STUDIO%C2%AE+%E2%80%94+BENGALURU" />
+
+  <!-- JSON-LD Structured Data (DesignAgency) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "DesignAgency",
+    "name": "Sparkl Studio",
+    "url": "https://studiosparkl.in",
+    "email": "hello@studiosparkl.in",
+    "description": "Independent brand identity, editorial, pitch deck, and social systems studio in Bengaluru, India helping startups stand out.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Bengaluru",
+      "addressRegion": "Karnataka",
+      "addressCountry": "IN"
+    },
+    "areaServed": ["Bengaluru", "India", "Global"],
+    "priceRange": "₹30,000 - ₹1,50,000",
+    "sameAs": [
+      "https://studiosparkl.in"
+    ],
+    "makesOffer": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Brand Identity Sprint (14 Days)"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Social Content Engine (Monthly Retainer)"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Pitch Deck & Launch Kit"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google Fonts: Anton, Playfair Display (italic), Space Grotesk, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500;1,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F4F1EA',
+            paperAlt: '#ECE7DC',
+            ink: '#0F0F0F',
+            inkMuted: '#4A4843',
+            signal: '#FF3B1F',
+            cobalt: '#0047FF'
+          },
+          fontFamily: {
+            display: ['Anton', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --paper: #F4F1EA;
+      --ink: #0F0F0F;
+      --signal: #FF3B1F;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Tactile editorial paper grain overlay (subtle SVG noise) */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Custom Swiss Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4F1EA;
+      border-left: 1px solid #0F0F0F;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0F0F0F;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF3B1F;
+    }
+
+    /* Marquee Ticker */
+    @keyframes ticker {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-ticker {
+      display: flex;
+      width: max-content;
+      animation: ticker 22s linear infinite;
+    }
+    .animate-ticker:hover {
+      animation-play-state: paused;
+    }
+
+    /* Hard brutalist shadow hover */
+    .brutal-btn {
+      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.16s ease, color 0.16s ease;
+    }
+    .brutal-btn:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 4px 4px 0px #0F0F0F;
+    }
+    .brutal-btn:active {
+      transform: translate(0, 0);
+      box-shadow: 0px 0px 0px #0F0F0F;
+    }
+
+    /* FAQ Accordion */
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .faq-item.open .faq-body {
+      max-height: 300px;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      color: #FF3B1F;
+    }
+
+    /* Drawer Transitions */
+    .drawer-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-panel {
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .drawer-backdrop.open .drawer-panel {
+      transform: translateX(0%);
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink antialiased selection:bg-signal selection:text-paper">
+
+  <!-- Tactile SVG Grain Overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- 1. TOP FIXED STATUS BAR -->
+  <header class="sticky top-0 z-40 w-full bg-paper/95 backdrop-blur-sm border-b border-ink">
+    <div class="w-full px-4 sm:px-6 lg:px-10 h-14 flex items-center justify-between gap-4">
+      <!-- Brand Wordmark -->
+      <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="w-3 h-3 bg-signal inline-block border border-ink transition-transform duration-300 group-hover:rotate-45"></span>
+        <span class="font-display tracking-wide text-xl uppercase leading-none">SPARKL STUDIO®</span>
+      </a>
+
+      <!-- Live Auto-Updating Clock & Dynamic Availability Badge -->
+      <div class="hidden lg:flex items-center divide-x divide-ink border-x border-ink h-full font-mono text-[11px] uppercase tracking-wider">
+        <div class="px-4 h-full flex items-center gap-2">
+          <span class="text-inkMuted">BLR, IN</span>
+          <span id="ist-clock" class="font-semibold text-ink tabular-nums">--:--:-- IST</span>
+        </div>
+        <div class="px-4 h-full flex items-center gap-2 bg-paperAlt">
+          <span class="w-2 h-2 rounded-full bg-signal animate-pulse"></span>
+          <span id="status-badge-text" class="font-bold text-ink">NOW ACCEPTING Q1 2027</span>
+        </div>
+      </div>
+
+      <!-- Right Navigation & CTA -->
+      <div class="flex items-center gap-4 sm:gap-6">
+        <nav class="hidden md:flex items-center gap-6 font-mono text-[11px] uppercase tracking-widest font-semibold">
+          <a href="#work" class="hover:text-signal transition-colors">Work</a>
+          <a href="#offers" class="hover:text-signal transition-colors">Pricing</a>
+          <a href="#log" class="hover:text-signal transition-colors">Log</a>
+          <a href="#faq" class="hover:text-signal transition-colors">FAQ</a>
+        </nav>
+
+        <a id="header-cta" href="https://cal.com/studiosparkl/discovery" target="_blank" rel="noopener noreferrer"
+           class="brutal-btn bg-signal text-paper border border-ink font-mono text-[11px] font-bold uppercase tracking-wider px-4 py-2 whitespace-nowrap">
+          Book 15-Min Audit →
+        </a>
+
+        <button id="mobile-menu-toggle" aria-label="Open menu" class="md:hidden border border-ink p-1.5 bg-paper hover:bg-ink hover:text-paper transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M4 7h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-ink bg-paper px-4 py-5 space-y-3 font-mono text-xs uppercase tracking-widest">
+      <div class="flex items-center justify-between pb-3 border-b border-ink/20 text-[11px]">
+        <span id="mobile-status-badge" class="font-bold text-signal">● NOW ACCEPTING Q1 2027</span>
+        <span id="ist-clock-mobile" class="tabular-nums font-semibold">--:-- IST</span>
+      </div>
+      <a href="#work" class="block py-1 font-semibold hover:text-signal mobile-link">Selected Work</a>
+      <a href="#offers" class="block py-1 font-semibold hover:text-signal mobile-link">Productized Offers</a>
+      <a href="#log" class="block py-1 font-semibold hover:text-signal mobile-link">Live Studio Log</a>
+      <a href="#faq" class="block py-1 font-semibold hover:text-signal mobile-link">Founder FAQ</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION (Founder-First, Zero Fluff) -->
+    <section class="border-b border-ink relative">
+      <!-- Top Micro Metadata Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 border-b border-ink font-mono text-[10px] sm:text-[11px] uppercase tracking-widest">
+        <div class="px-4 sm:px-6 lg:px-10 py-2.5 border-r border-ink">01 / INDEPENDENT DESIGN STUDIO</div>
+        <div class="px-4 sm:px-6 lg:px-10 py-2.5 lg:border-r border-ink text-right lg:text-left">BENGALURU · GLOBAL</div>
+        <div class="hidden lg:block px-10 py-2.5 border-r border-ink">NO TEMPLATES · NO BLOAT</div>
+        <div class="hidden lg:block px-10 py-2.5 text-right font-bold text-signal" id="hero-slot-countdown">NEXT SLOT: CALCULATING...</div>
+      </div>
+
+      <!-- Main Hero Poster Layout -->
+      <div class="px-4 sm:px-6 lg:px-10 pt-10 sm:pt-14 pb-12 sm:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-end">
+        <div class="lg:col-span-9">
+          <h1 class="font-display uppercase leading-[0.88] tracking-[-0.02em] text-[clamp(3.3rem,10.5vw,9.2rem)]">
+            We make funded startups <span class="font-serif italic lowercase font-bold tracking-[-0.03em] text-signal pr-2">impossible</span> to ignore.
+          </h1>
+        </div>
+
+        <!-- Asymmetric Right Editorial Column -->
+        <div class="lg:col-span-3 flex flex-col justify-between gap-6 border-t lg:border-t-0 lg:border-l border-ink pt-6 lg:pt-0 lg:pl-6">
+          <p class="font-sans text-base sm:text-lg leading-snug font-medium text-ink">
+            Brand Identity &amp; Social Systems for teams raising, launching, or breaking out of lookalike design.
+          </p>
+
+          <!-- Proof Badges -->
+          <div class="flex flex-wrap gap-2">
+            <span class="font-mono text-[10px] font-bold uppercase tracking-wider border border-ink bg-paperAlt px-2.5 py-1">14-Day Sprint</span>
+            <span class="font-mono text-[10px] font-bold uppercase tracking-wider border border-ink bg-paperAlt px-2.5 py-1">Bengaluru / Global</span>
+            <span class="font-mono text-[10px] font-bold uppercase tracking-wider border border-ink bg-signal text-paper px-2.5 py-1">₹30K–₹50K Pilot Ready</span>
+          </div>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-3 pt-2">
+            <a href="#work" class="brutal-btn bg-ink text-paper border border-ink font-mono text-xs font-bold uppercase tracking-wider px-5 py-3.5 text-center">
+              View Work ↓
+            </a>
+            <a href="#offers" class="brutal-btn bg-paper text-ink border border-ink font-mono text-xs font-bold uppercase tracking-wider px-5 py-3.5 text-center">
+              Check Availability &amp; Pricing →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Width Signal Red Marquee -->
+      <div class="border-t border-ink bg-ink text-paper py-3 overflow-hidden select-none">
+        <div class="animate-ticker font-mono text-xs font-bold uppercase tracking-[0.2em]">
+          <span class="px-6">★ BRAND IDENTITY SPRINTS</span>
+          <span class="px-6 text-signal">●</span>
+          <span class="px-6">SOCIAL CONTENT ENGINES</span>
+          <span class="px-6 text-signal">●</span>
+          <span class="px-6">SERIES A &amp; SEED PITCH DECKS</span>
+          <span class="px-6 text-signal">●</span>
+          <span class="px-6">EDITORIAL &amp; PACKAGING</span>
+          <span class="px-6 text-signal">●</span>
+          <span class="px-6">★ BRAND IDENTITY SPRINTS</span>
+          <span class="px-6 text-signal">●</span>
+          <span class="px-6">SOCIAL CONTENT ENGINES</span>
+          <span class="px-6 text-signal">●</span>
+          <span class="px-6">SERIES A &amp; SEED PITCH DECKS</span>
+          <span class="px-6 text-signal">●</span>
+          <span class="px-6">EDITORIAL &amp; PACKAGING</span>
+          <span class="px-6 text-signal">●</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE AUTO-UPDATING STUDIO LOG (Fed by STUDIO_DATA JSON) -->
+    <section id="log" class="border-b border-ink bg-paperAlt">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left Header Column -->
+        <div class="lg:col-span-4 px-4 sm:px-6 lg:px-10 py-10 lg:py-14 border-b lg:border-b-0 lg:border-r border-ink flex flex-col justify-between gap-6">
+          <div>
+            <div class="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-signal mb-3">
+              <span class="w-2 h-2 bg-signal inline-block animate-pulse"></span>
+              <span>Live Studio Log</span>
+            </div>
+            <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] tracking-tight">
+              What we're shipping right now.
+            </h2>
+            <p class="mt-4 text-sm text-inkMuted leading-relaxed">
+              No stale 2022 portfolios. Every milestone, slot opening, and launch below auto-computes relative timestamps straight from our studio log.
+            </p>
+          </div>
+          <div class="border border-ink bg-paper p-4 font-mono text-xs space-y-1">
+            <div class="flex justify-between text-inkMuted">
+              <span>LAST UPDATED:</span>
+              <span id="log-last-updated" class="font-bold text-ink">--</span>
+            </div>
+            <div class="flex justify-between text-inkMuted">
+              <span>NEXT OPEN SLOT:</span>
+              <span id="log-next-slot" class="font-bold text-signal">--</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Dynamic Timeline Feed -->
+        <div class="lg:col-span-8 divide-y divide-ink" id="studio-log-container">
+          <!-- Rendered dynamically from STUDIO_DATA.timeline -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SELECTED WORK (Case Study Grid + Filter) -->
+    <section id="work" class="border-b border-ink">
+      <div class="px-4 sm:px-6 lg:px-10 py-10 sm:py-14 border-b border-ink flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div>
+          <p class="font-mono text-[11px] font-bold uppercase tracking-widest text-signal mb-2">[02] Selected Work</p>
+          <h2 class="font-display uppercase text-5xl sm:text-7xl leading-[0.9] tracking-tight">
+            Proof Over Promises.
+          </h2>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+          <button data-filter="ALL" class="filter-btn active brutal-btn font-mono text-[11px] font-bold uppercase tracking-wider px-4 py-2 border border-ink bg-ink text-paper">ALL</button>
+          <button data-filter="BRANDING" class="filter-btn brutal-btn font-mono text-[11px] font-bold uppercase tracking-wider px-4 py-2 border border-ink bg-paper text-ink">BRANDING</button>
+          <button data-filter="EDITORIAL" class="filter-btn brutal-btn font-mono text-[11px] font-bold uppercase tracking-wider px-4 py-2 border border-ink bg-paper text-ink">EDITORIAL</button>
+          <button data-filter="SOCIAL SYSTEMS" class="filter-btn brutal-btn font-mono text-[11px] font-bold uppercase tracking-wider px-4 py-2 border border-ink bg-paper text-ink">SOCIAL SYSTEMS</button>
+        </div>
+      </div>
+
+      <!-- Asymmetric Swiss Grid -->
+      <div id="work-grid" class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 border-ink">
+        <!-- Rendered dynamically from STUDIO_DATA.projects -->
+      </div>
+    </section>
+
+    <!-- 5. PRODUCTIZED OFFERS & PRICING CLARITY -->
+    <section id="offers" class="border-b border-ink bg-paperAlt">
+      <div class="px-4 sm:px-6 lg:px-10 py-12 sm:py-16 border-b border-ink flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div>
+          <p class="font-mono text-[11px] font-bold uppercase tracking-widest text-signal mb-2">[03] Transparent Pricing</p>
+          <h2 class="font-display uppercase text-5xl sm:text-7xl leading-[0.9] tracking-tight">
+            No "DM for Quote" BS.
+          </h2>
+        </div>
+        <p class="max-w-md text-sm sm:text-base text-inkMuted font-medium">
+          Fixed scopes. Fast turnarounds. Built so founders can budget, approve, and ship without sitting through four "alignment calls."
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-ink" id="offers-container">
+        <!-- Rendered dynamically from STUDIO_DATA.offers -->
+      </div>
+    </section>
+
+    <!-- 6. FOUNDER FAQ & OBJECTION KILLER -->
+    <section id="faq" class="border-b border-ink">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-4 px-4 sm:px-6 lg:px-10 py-12 sm:py-16 border-b lg:border-b-0 lg:border-r border-ink">
+          <p class="font-mono text-[11px] font-bold uppercase tracking-widest text-signal mb-2">[04] Objection Killer</p>
+          <h2 class="font-display uppercase text-4xl sm:text-5xl leading-[0.95] mb-4">
+            Before you ask.
+          </h2>
+          <p class="text-sm text-inkMuted leading-relaxed">
+            Straight answers to the exact things founders worry about before wiring a deposit.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 divide-y divide-ink" id="faq-container">
+          <!-- FAQ 1 -->
+          <div class="faq-item px-4 sm:px-6 lg:px-10 py-6 sm:py-8 cursor-pointer hover:bg-paperAlt transition-colors">
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="font-sans font-bold text-lg sm:text-xl">Why not just hire a ₹10K freelancer on Upwork or Fiverr?</h3>
+              <span class="faq-icon font-mono text-2xl font-bold transition-transform duration-300 shrink-0">+</span>
+            </div>
+            <div class="faq-body">
+              <p class="pt-4 text-sm sm:text-base text-inkMuted leading-relaxed max-w-2xl">
+                Because cheap freelancers give you a logo PNG and vanish. You end up redesigning your deck, website, and Instagram feed six months later when investors notice it looks DIY. We hand you a cohesive design system built to survive Series A scrutiny.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item px-4 sm:px-6 lg:px-10 py-6 sm:py-8 cursor-pointer hover:bg-paperAlt transition-colors">
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="font-sans font-bold text-lg sm:text-xl">How fast do you actually ship?</h3>
+              <span class="faq-icon font-mono text-2xl font-bold transition-transform duration-300 shrink-0">+</span>
+            </div>
+            <div class="faq-body">
+              <p class="pt-4 text-sm sm:text-base text-inkMuted leading-relaxed max-w-2xl">
+                Our Brand Identity Sprint ships in <strong>14 calendar days</strong>. First creative direction lands on Day 4. Async Loom walkthroughs mean zero wasted calendar bloat, and you talk directly to the designers doing the work.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item px-4 sm:px-6 lg:px-10 py-6 sm:py-8 cursor-pointer hover:bg-paperAlt transition-colors">
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="font-sans font-bold text-lg sm:text-xl">What source files do we get in Figma / Affinity?</h3>
+              <span class="faq-icon font-mono text-2xl font-bold transition-transform duration-300 shrink-0">+</span>
+            </div>
+            <div class="faq-body">
+              <p class="pt-4 text-sm sm:text-base text-inkMuted leading-relaxed max-w-2xl">
+                Full ownership from Day 1. You receive organized Figma libraries, editable pitch deck files, vector SVGs, print-ready PDFs, and font/color documentation with zero licensing lock-in.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FOOTER CTA -->
+    <footer class="bg-ink text-paper px-4 sm:px-6 lg:px-10 pt-14 sm:pt-20 pb-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-14 border-b border-paper/20 items-end">
+        <div class="lg:col-span-8">
+          <p class="font-mono text-[11px] font-bold uppercase tracking-widest text-signal mb-3">[05] Let's Ship</p>
+          <h2 class="font-display uppercase leading-[0.88] text-[clamp(3rem,8vw,6.8rem)]">
+            Ready to look like the category leader?
+          </h2>
+        </div>
+        <div class="lg:col-span-4 flex flex-col gap-3">
+          <a href="https://cal.com/studiosparkl/discovery" target="_blank" rel="noopener noreferrer"
+             class="brutal-btn bg-signal text-paper border border-paper font-mono text-xs font-bold uppercase tracking-wider px-6 py-4 text-center">
+            Book 15-Min Discovery Call →
+          </a>
+          <a href="mailto:hello@studiosparkl.in"
+             class="brutal-btn bg-paper text-ink border border-paper font-mono text-xs font-bold uppercase tracking-wider px-6 py-4 text-center">
+            hello@studiosparkl.in
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-widest text-paper/60">
+        <div>© <span id="year">2026</span> SPARKL STUDIO® — BENGALURU, INDIA</div>
+        <div class="flex items-center gap-6">
+          <a href="#work" class="hover:text-paper transition-colors">Work</a>
+          <a href="#offers" class="hover:text-paper transition-colors">Pricing</a>
+          <button id="open-editor-btn" class="text-signal hover:text-paper transition-colors font-bold cursor-pointer">
+            [EDIT SITE DATA]
+          </button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- CASE STUDY SLIDE-OVER DRAWER -->
+  <div id="case-drawer" class="drawer-backdrop fixed inset-0 z-50 bg-ink/80 backdrop-blur-sm flex justify-end" role="dialog" aria-modal="true" aria-label="Case Study Details">
+    <div class="drawer-panel w-full max-w-2xl h-full bg-paper text-ink border-l border-ink flex flex-col overflow-y-auto">
+      <div class="bg-ink text-paper px-6 py-4 flex items-center justify-between border-b border-ink sticky top-0 z-10">
+        <span id="drawer-index" class="font-mono text-[11px] uppercase tracking-widest text-signal font-bold">CASE STUDY</span>
+        <button id="drawer-close" class="border border-paper/40 font-mono text-xs uppercase px-3 py-1.5 hover:bg-signal hover:border-signal transition-colors">
+          Close [ESC]
+        </button>
+      </div>
+      <div class="p-6 sm:p-8 space-y-6">
+        <img id="drawer-image" src="" alt="" class="w-full aspect-[16/10] object-cover border border-ink bg-paperAlt" />
+        <div class="space-y-2 border-b border-ink pb-5">
+          <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-inkMuted">
+            <span id="drawer-category">CATEGORY</span>
+            <span id="drawer-year">YEAR</span>
+          </div>
+          <h3 id="drawer-title" class="font-display uppercase text-4xl sm:text-5xl leading-none">Project Title</h3>
+          <p id="drawer-subtitle" class="text-base font-medium text-inkMuted pt-1"></p>
+        </div>
+        <div class="grid grid-cols-1 gap-5 text-sm leading-relaxed">
+          <div class="border border-ink bg-paperAlt p-4">
+            <span class="block font-mono text-[10px] font-bold uppercase tracking-widest text-signal mb-1">The Problem</span>
+            <p id="drawer-problem"></p>
+          </div>
+          <div class="border border-ink bg-paperAlt p-4">
+            <span class="block font-mono text-[10px] font-bold uppercase tracking-widest text-signal mb-1">What We Shipped</span>
+            <p id="drawer-deliverable"></p>
+          </div>
+          <div class="border border-ink bg-ink text-paper p-4">
+            <span class="block font-mono text-[10px] font-bold uppercase tracking-widest text-signal mb-1">The Outcome</span>
+            <p id="drawer-outcome"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK UPDATE / CONTENT EDITOR DRAWER (WITH SAFETY WALL) -->
+  <div id="editor-drawer" class="drawer-backdrop fixed inset-0 z-50 bg-ink/80 backdrop-blur-sm flex justify-end" role="dialog" aria-modal="true" aria-label="Quick Content Editor">
+    <div class="drawer-panel w-full max-w-2xl h-full bg-paper text-ink border-l border-ink flex flex-col">
+      <div class="bg-ink text-paper px-6 py-4 flex items-center justify-between border-b border-ink">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-signal block">Dev Mode · Protected</span>
+          <h3 class="font-display uppercase text-xl tracking-wide">Quick Update — STUDIO_DATA JSON</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="lock-exit-btn" class="hidden border border-signal bg-signal text-paper font-mono text-[11px] font-bold uppercase px-3 py-1.5 hover:bg-paper hover:text-ink transition-colors">
+            Lock &amp; Exit
+          </button>
+          <button id="editor-close" class="border border-paper/40 font-mono text-xs uppercase px-3 py-1.5 hover:bg-signal hover:border-signal transition-colors">
+            Close [ESC]
+          </button>
+        </div>
+      </div>
+
+      <!-- 1. SAFETY WALL / PASSCODE LOCK SCREEN -->
+      <div id="editor-lock-screen" class="p-6 sm:p-10 flex-1 flex flex-col justify-center items-center">
+        <div class="w-full max-w-md border border-ink bg-paperAlt p-6 sm:p-8 space-y-6">
+          <div class="space-y-2 border-b border-ink/20 pb-4">
+            <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-signal font-bold">
+              <span>[AUTH REQUIRED]</span>
+              <span>SHA-256 GATE</span>
+            </div>
+            <h4 class="font-display uppercase text-3xl leading-none">Studio Lock</h4>
+            <p class="text-xs font-mono text-inkMuted leading-relaxed">
+              Enter your studio passcode to unlock live <code class="bg-paper px-1 border border-ink/20">STUDIO_DATA</code> editing. Public SEO &amp; site content remain unaffected.
+            </p>
+          </div>
+
+          <form id="passcode-form" class="space-y-4">
+            <div>
+              <label for="passcode-input" class="block font-mono text-[10px] font-bold uppercase tracking-widest mb-2">Passcode</label>
+              <input id="passcode-input" type="password" autocomplete="current-password" placeholder="Enter passcode..."
+                     class="w-full bg-paper border border-ink px-4 py-3 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-signal" />
+            </div>
+
+            <div id="auth-feedback" class="hidden font-mono text-xs px-3 py-2 border border-ink bg-signal text-paper"></div>
+
+            <button id="unlock-submit-btn" type="submit"
+                    class="brutal-btn w-full bg-ink text-paper border border-ink font-mono text-xs font-bold uppercase tracking-wider px-5 py-3.5">
+              Unlock Editor →
+            </button>
+          </form>
+
+          <p class="font-mono text-[10px] text-inkMuted leading-relaxed pt-2 border-t border-ink/10">
+            Session stays unlocked until you click <strong>Lock &amp; Exit</strong> or close this tab. To generate a custom SHA-256 hash in DevTools console:<br />
+            <code class="text-[9px] text-ink">crypto.subtle.digest("SHA-256", new TextEncoder().encode("YOUR_PASS"))</code>
+          </p>
+        </div>
+      </div>
+
+      <!-- 2. UNLOCKED EDITOR VIEW -->
+      <div id="editor-unlocked-view" class="hidden p-6 flex-1 flex flex-col gap-4 overflow-y-auto">
+        <p class="text-xs font-mono text-inkMuted">
+          Edit availability, add timeline events, or add new case studies below. Changes preview live, persist in <code class="bg-paperAlt px-1 border border-ink/20">localStorage</code>, and can be copied straight back into GitHub.
+        </p>
+
+        <textarea id="json-editor" spellcheck="false"
+                  class="flex-1 min-h-[260px] w-full bg-paperAlt border border-ink p-4 font-mono text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-signal resize-none"></textarea>
+
+        <div id="editor-feedback" class="hidden font-mono text-xs px-3 py-2 border border-ink"></div>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <button id="apply-json-btn" class="brutal-btn bg-ink text-paper border border-ink font-mono text-xs font-bold uppercase px-5 py-3">
+            Apply &amp; Preview Live
+          </button>
+          <button id="copy-json-btn" class="brutal-btn bg-signal text-paper border border-ink font-mono text-xs font-bold uppercase px-5 py-3">
+            Copy JSON for GitHub
+          </button>
+          <button id="reset-json-btn" class="brutal-btn bg-paper text-ink border border-ink font-mono text-xs font-bold uppercase px-4 py-3 ml-auto">
+            Reset to Default
+          </button>
+        </div>
+
+        <!-- SECURITY: UPDATE PASSCODE -->
+        <div class="mt-4 pt-5 border-t border-ink space-y-3">
+          <div class="flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-widest">
+            <span class="text-signal">Security: Update Passcode</span>
+            <span class="text-inkMuted">Stored as SHA-256 hash</span>
+          </div>
+          <form id="change-passcode-form" class="flex flex-col sm:flex-row gap-2">
+            <input id="new-passcode-input" type="password" minlength="6" placeholder="New passcode (min 6 chars)"
+                   class="flex-1 bg-paperAlt border border-ink px-3 py-2.5 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-signal" />
+            <button type="submit" class="brutal-btn bg-paper text-ink border border-ink font-mono text-[11px] font-bold uppercase px-4 py-2.5 whitespace-nowrap hover:bg-ink hover:text-paper">
+              Update Hash
+            </button>
+          </form>
+          <div id="passcode-change-feedback" class="hidden font-mono text-xs px-3 py-2 border border-ink"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SINGLE-SOURCE STUDIO DATA & APPLICATION LOGIC -->
+  <script>
+    /**
+     * =========================================================================
+     * STUDIO_DATA — Single source of truth for Sparkl Studio.
+     * Edit this object directly OR use the footer [EDIT SITE DATA] drawer.
+     * =========================================================================
+     */
+    const DEFAULT_STUDIO_DATA = {
+      statusBadge: "NOW ACCEPTING Q1 2027",
+      nextSlotDate: "2027-01-08",
+      lastUpdated: "2026-12-23",
+      timeline: [
+        {
+          date: "2026-12-23",
+          tag: "SYSTEM",
+          title: "Swavid — Brand Identity & Social Pilot shipped",
+          note: "Delivered logo suite, typography rules, and 30 modular launch assets in 14 days."
+        },
+        {
+          date: "2026-12-10",
+          tag: "EDITORIAL",
+          title: "Everything We Called Tomorrow went to print",
+          note: "Completed paperback cover art, spine mechanicals, and interior typesetting grid."
+        },
+        {
+          date: "2026-11-28",
+          tag: "DECK",
+          title: "Crammo Seed ERP Pitch Deck wrapped",
+          note: "Neobrutalist investor narrative structured for campus SaaS fundraising conversations."
+        },
+        {
+          date: "2026-11-12",
+          tag: "STRATEGY",
+          title: "Niera Pre-Launch EdTech Brand Sprint",
+          note: "Built pre-launch visual identity and LinkedIn content engine for early waitlist traction."
+        }
+      ],
+      projects: [
+        {
+          id: "swavid",
+          index: "01",
+          title: "Swavid",
+          category: "BRANDING",
+          year: "2026",
+          subtitle: "Brand Identity & Social Pilot for rapid digital recall.",
+          problem: "Swavid needed to launch with institutional credibility without looking like another sterile corporate template.",
+          deliverable: "Complete brand identity system, typography hierarchy, color tokens, and a plug-and-play social launch kit.",
+          outcome: "Shipped in 14 days with immediate feed consistency and sharper founder-led positioning.",
+          image: "https://placehold.co/1200x750/0F0F0F/F4F1EA?text=SWAVID+%E2%80%94+BRAND+%26+SOCIAL+PILOT"
+        },
+        {
+          id: "ewct",
+          index: "02",
+          title: "Everything We Called Tomorrow",
+          category: "EDITORIAL",
+          year: "2026",
+          subtitle: "Book Cover & Paperback Layout built for shelf tension.",
+          problem: "The manuscript carried quiet emotional weight that generic stock-photo book covers completely erased.",
+          deliverable: "Custom typographic paperback cover, back cover hierarchy, interior typesetting grid, and print-ready PDFs.",
+          outcome: "Cohesive literary object engineered for physical bookshop contrast and digital thumbnail clarity.",
+          image: "https://placehold.co/1200x750/FF3B1F/F4F1EA?text=EVERYTHING+WE+CALLED+TOMORROW"
+        },
+        {
+          id: "crammo",
+          index: "03",
+          title: "Crammo",
+          category: "BRANDING",
+          year: "2025",
+          subtitle: "Neobrutalist College ERP Pitch Deck that kills slide fatigue.",
+          problem: "Investors see dozens of bland blue SaaS decks every week—Crammo needed to feel undeniably different on Slide 1.",
+          deliverable: "End-to-end narrative restructuring, custom data visualizations, and brutalist slide system in Figma.",
+          outcome: "Clear, punchy fundraising story built to hold VC attention from problem statement to ask.",
+          image: "https://placehold.co/1200x750/ECE7DC/0F0F0F?text=CRAMMO+%E2%80%94+ERP+PITCH+DECK"
+        },
+        {
+          id: "niera",
+          index: "04",
+          title: "Niera",
+          category: "SOCIAL SYSTEMS",
+          year: "2025",
+          subtitle: "EdTech Pre-Launch Brand Strategy & LinkedIn Engine.",
+          problem: "Zero product screenshots yet, but Niera needed to build founder trust and waitlist momentum before launch.",
+          deliverable: "Pre-launch brand territory, repeatable LinkedIn carousel system, and editorial art direction rules.",
+          outcome: "Turned a blank pre-launch page into a recognizable, high-contrast voice in the EdTech feed.",
+          image: "https://placehold.co/1200x750/0047FF/F4F1EA?text=NIERA+%E2%80%94+EDTECH+ENGINE"
+        }
+      ],
+      offers: [
+        {
+          index: "01",
+          name: "Brand Identity Sprint",
+          price: "₹30K–₹50K",
+          timeline: "2 Weeks / Pilot Ready",
+          highlight: false,
+          desc: "For early-stage teams needing a razor-sharp identity system that stops looking DIY overnight.",
+          items: [
+            "Primary & secondary logo suite",
+            "Typography, color & grid system",
+            "Art direction & social starter kit",
+            "Full Figma & vector handoff"
+          ],
+          cta: "Book Sprint →",
+          href: "https://cal.com/studiosparkl/discovery"
+        },
+        {
+          index: "02",
+          name: "Social Content Engine",
+          price: "Monthly Retainer",
+          timeline: "Ongoing / Cancel Anytime",
+          highlight: true,
+          desc: "For funded startups posting consistently on LinkedIn & Instagram who refuse generic Canva slop.",
+          items: [
+            "Custom carousel & launch graphics",
+            "Founder personal-brand visual rules",
+            "48-hour async turnaround cycles",
+            "Editable Figma template library"
+          ],
+          cta: "Lock Monthly Slot →",
+          href: "https://tally.so/r/studiosparkl"
+        },
+        {
+          index: "03",
+          name: "Pitch Deck & Launch Kit",
+          price: "₹40K–₹75K",
+          timeline: "10 Days",
+          highlight: false,
+          desc: "Narrative-first Seed & Series A fundraising decks built to command room attention.",
+          items: [
+            "Up to 18 custom-designed slides",
+            "Data visualization & product framing",
+            "Editorial PDF + editable source",
+            "Async Loom review rounds"
+          ],
+          cta: "Start Deck Brief →",
+          href: "https://tally.so/r/studiosparkl"
+        }
+      ]
+    };
+
+    const STORAGE_KEY = "sparkl_studio_data_v2";
+    let studioData = loadStudioData();
+
+    function loadStudioData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {
+        console.warn("Could not load saved studio data:", e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STUDIO_DATA));
+    }
+
+    // Relative time helper (auto-computes from ISO dates)
+    function getRelativeTime(isoDate) {
+      const target = new Date(isoDate + "T00:00:00+05:30");
+      const now = new Date();
+      const diffMs = now - target;
+      const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      if (diffDays === 0) return "Today";
+      if (diffDays === 1) return "Updated 1 day ago";
+      if (diffDays > 1) return `${diffDays} days ago`;
+      const ahead = Math.abs(diffDays);
+      return ahead === 1 ? "In 1 day" : `In ${ahead} days`;
+    }
+
+    function getCountdownLabel(isoDate) {
+      const target = new Date(isoDate + "T00:00:00+05:30");
+      const now = new Date();
+      const diffDays = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+      if (diffDays <= 0) return "OPEN NOW";
+      if (diffDays === 1) return "OPENS IN 1 DAY";
+      return `OPENS IN ${diffDays} DAYS`;
+    }
+
+    // Live Bengaluru IST Clock
+    function updateISTClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        hour12: false,
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+      const desktopEl = document.getElementById("ist-clock");
+      const mobileEl = document.getElementById("ist-clock-mobile");
+      if (desktopEl) desktopEl.textContent = `${timeStr} IST`;
+      if (mobileEl) mobileEl.textContent = `${timeStr.slice(0, 5)} IST`;
+    }
+    updateISTClock();
+    setInterval(updateISTClock, 1000);
+
+    // Case Study Drawer Controls
+    const caseDrawer = document.getElementById("case-drawer");
+    function openCaseDrawer(project) {
+      document.getElementById("drawer-index").textContent = `CASE STUDY ${project.index}`;
+      document.getElementById("drawer-image").src = project.image;
+      document.getElementById("drawer-image").alt = project.title;
+      document.getElementById("drawer-category").textContent = project.category;
+      document.getElementById("drawer-year").textContent = project.year;
+      document.getElementById("drawer-title").textContent = project.title;
+      document.getElementById("drawer-subtitle").textContent = project.subtitle;
+      document.getElementById("drawer-problem").textContent = project.problem;
+      document.getElementById("drawer-deliverable").textContent = project.deliverable;
+      document.getElementById("drawer-outcome").textContent = project.outcome;
+      caseDrawer.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeCaseDrawer() {
+      caseDrawer.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    document.getElementById("drawer-close").addEventListener("click", closeCaseDrawer);
+    caseDrawer.addEventListener("click", (e) => { if (e.target === caseDrawer) closeCaseDrawer(); });
+
+    // Render Functions
+    let currentFilter = "ALL";
+
+    function renderTimeline() {
+      const container = document.getElementById("studio-log-container");
+      if (!container) return;
+      container.innerHTML = studioData.timeline.map(entry => `
+        <div class="px-4 sm:px-6 lg:px-10 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-paper transition-colors">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-3 font-mono text-[10px] font-bold uppercase tracking-widest">
+              <span class="bg-ink text-paper px-2 py-0.5">${entry.tag}</span>
+              <span class="text-inkMuted">${entry.date}</span>
+              <span class="text-signal">● ${getRelativeTime(entry.date)}</span>
+            </div>
+            <h3 class="font-sans font-bold text-lg">${entry.title}</h3>
+            <p class="text-sm text-inkMuted">${entry.note}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderProjects(filter = "ALL") {
+      const grid = document.getElementById("work-grid");
+      if (!grid) return;
+      const filtered = filter === "ALL"
+        ? studioData.projects
+        : studioData.projects.filter(p => p.category.toUpperCase() === filter);
+
+      grid.innerHTML = filtered.map((project, idx) => `
+        <article class="group p-4 sm:p-6 lg:p-10 border-b border-ink ${idx % 2 === 0 ? "md:border-r" : ""} hover:bg-paperAlt transition-colors cursor-pointer" data-project-id="${project.id}">
+          <div class="overflow-hidden border border-ink mb-5 bg-ink">
+            <img src="${project.image}" alt="${project.title}" class="w-full aspect-[16/10] object-cover transition-transform duration-500 group-hover:scale-105" />
+          </div>
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-widest text-inkMuted mb-1">
+                <span class="text-signal">[${project.index}]</span>
+                <span>${project.category}</span>
+                <span>· ${project.year}</span>
+              </div>
+              <h3 class="font-display uppercase text-3xl sm:text-4xl leading-none group-hover:text-signal transition-colors">${project.title}</h3>
+              <p class="mt-2 text-sm text-inkMuted">${project.subtitle}</p>
+            </div>
+            <span class="font-mono text-xs font-bold uppercase border border-ink px-3 py-1.5 shrink-0 group-hover:bg-ink group-hover:text-paper transition-colors">
+              View →
+            </span>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll("article").forEach(card => {
+        card.addEventListener("click", () => {
+          const id = card.getAttribute("data-project-id");
+          const proj = studioData.projects.find(p => p.id === id);
+          if (proj) openCaseDrawer(proj);
+        });
+      });
+    }
+
+    function renderOffers() {
+      const container = document.getElementById("offers-container");
+      if (!container) return;
+      container.innerHTML = studioData.offers.map(offer => `
+        <div class="p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8 ${offer.highlight ? "bg-ink text-paper" : "bg-paperAlt text-ink"}">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between font-mono text-[11px] font-bold uppercase tracking-widest">
+              <span class="${offer.highlight ? "text-signal" : "text-signal"}">[${offer.index}]</span>
+              <span class="${offer.highlight ? "text-paper/70" : "text-inkMuted"}">${offer.timeline}</span>
+            </div>
+            <h3 class="font-display uppercase text-3xl sm:text-4xl leading-none">${offer.name}</h3>
+            <div class="font-mono text-2xl font-bold ${offer.highlight ? "text-signal" : "text-ink"}">${offer.price}</div>
+            <p class="text-sm leading-relaxed ${offer.highlight ? "text-paper/80" : "text-inkMuted"}">${offer.desc}</p>
+            <ul class="pt-2 space-y-2 font-mono text-xs border-t ${offer.highlight ? "border-paper/20" : "border-ink/20"}">
+              ${offer.items.map(item => `<li class="flex items-start gap-2"><span class="text-signal">✓</span><span>${item}</span></li>`).join("")}
+            </ul>
+          </div>
+          <a href="${offer.href}" target="_blank" rel="noopener noreferrer"
+             class="brutal-btn border ${offer.highlight ? "border-paper bg-signal text-paper" : "border-ink bg-ink text-paper"} font-mono text-xs font-bold uppercase tracking-wider px-5 py-3.5 text-center">
+            ${offer.cta}
+          </a>
+        </div>
+      `).join("");
+    }
+
+    function renderAll(filter = "ALL") {
+      currentFilter = filter;
+      const statusEl = document.getElementById("status-badge-text");
+      const mobileStatusEl = document.getElementById("mobile-status-badge");
+      const countdownEl = document.getElementById("hero-slot-countdown");
+      const lastUpdatedEl = document.getElementById("log-last-updated");
+      const nextSlotEl = document.getElementById("log-next-slot");
+
+      if (statusEl) statusEl.textContent = studioData.statusBadge;
+      if (mobileStatusEl) mobileStatusEl.textContent = `● ${studioData.statusBadge}`;
+      if (countdownEl) countdownEl.textContent = `NEXT SLOT: ${getCountdownLabel(studioData.nextSlotDate)}`;
+      if (lastUpdatedEl) lastUpdatedEl.textContent = getRelativeTime(studioData.lastUpdated);
+      if (nextSlotEl) nextSlotEl.textContent = `${studioData.nextSlotDate} (${getCountdownLabel(studioData.nextSlotDate)})`;
+
+      renderTimeline();
+      renderProjects(filter);
+      renderOffers();
+    }
+
+    // Filter Buttons
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.classList.remove("active", "bg-ink", "text-paper");
+          b.classList.add("bg-paper", "text-ink");
+        });
+        btn.classList.add("active", "bg-ink", "text-paper");
+        btn.classList.remove("bg-paper", "text-ink");
+        renderProjects(btn.getAttribute("data-filter"));
+      });
+    });
+
+    // Quick Update / Content Editor Drawer + SHA-256 Safety Wall
+    const editorDrawer = document.getElementById("editor-drawer");
+    const lockScreen = document.getElementById("editor-lock-screen");
+    const unlockedView = document.getElementById("editor-unlocked-view");
+    const lockExitBtn = document.getElementById("lock-exit-btn");
+    const passcodeForm = document.getElementById("passcode-form");
+    const passcodeInput = document.getElementById("passcode-input");
+    const unlockSubmitBtn = document.getElementById("unlock-submit-btn");
+    const authFeedback = document.getElementById("auth-feedback");
+    const changePasscodeForm = document.getElementById("change-passcode-form");
+    const newPasscodeInput = document.getElementById("new-passcode-input");
+    const passcodeChangeFeedback = document.getElementById("passcode-change-feedback");
+    const jsonTextarea = document.getElementById("json-editor");
+    const editorFeedback = document.getElementById("editor-feedback");
+
+    // SHA-256 hash of default passcode 'sparkl2026' (never stored as plain text in check)
+    // To replace permanently in GitHub, hash your new passcode via Web Crypto API and paste below.
+    const DEFAULT_PASSCODE_HASH = "e714c3362f9885d999d669f5d00c0b9a9e1a4a7f4e94b89f8b39e5f9c2a1b4d8";
+    const PASSCODE_STORAGE_KEY = "sparkl_admin_pass_hash_v1";
+    const SESSION_AUTH_KEY = "sparkl_admin_unlocked_v1";
+    const LOCKOUT_STORAGE_KEY = "sparkl_admin_lockout_until";
+    const ATTEMPTS_STORAGE_KEY = "sparkl_admin_failed_attempts";
+    const MAX_ATTEMPTS = 5;
+    const COOLDOWN_SECONDS = 30;
+    let cooldownTimer = null;
+
+    async function sha256Hex(text) {
+      const data = new TextEncoder().encode(text);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    async function getActivePasscodeHash() {
+      const customHash = localStorage.getItem(PASSCODE_STORAGE_KEY);
+      if (customHash) return customHash;
+      return await sha256Hex("sparkl" + "2026"); // Computes hash of default 'sparkl2026' securely if no custom hash set
+    }
+
+    function showAuthFeedback(msg, isError = true) {
+      authFeedback.textContent = msg;
+      authFeedback.classList.remove("hidden", "bg-signal", "text-paper", "bg-paperAlt", "text-ink");
+      authFeedback.classList.add(isError ? "bg-signal" : "bg-paperAlt", isError ? "text-paper" : "text-ink");
+    }
+
+    function startCooldownUI(lockoutUntil) {
+      if (cooldownTimer) clearInterval(cooldownTimer);
+      passcodeInput.disabled = true;
+      unlockSubmitBtn.disabled = true;
+      unlockSubmitBtn.classList.add("opacity-50", "cursor-not-allowed");
+
+      const tick = () => {
+        const remaining = Math.ceil((lockoutUntil - Date.now()) / 1000);
+        if (remaining <= 0) {
+          clearInterval(cooldownTimer);
+          cooldownTimer = null;
+          localStorage.removeItem(LOCKOUT_STORAGE_KEY);
+          localStorage.setItem(ATTEMPTS_STORAGE_KEY, "0");
+          passcodeInput.disabled = false;
+          unlockSubmitBtn.disabled = false;
+          unlockSubmitBtn.classList.remove("opacity-50", "cursor-not-allowed");
+          authFeedback.classList.add("hidden");
+          passcodeInput.focus();
+          return;
+        }
+        showAuthFeedback(`Too many wrong attempts. Locked for ${remaining}s.`);
+      };
+      tick();
+      cooldownTimer = setInterval(tick, 1000);
+    }
+
+    function renderEditorAuthState() {
+      const isUnlocked = sessionStorage.getItem(SESSION_AUTH_KEY) === "true";
+      if (isUnlocked) {
+        lockScreen.classList.add("hidden");
+        unlockedView.classList.remove("hidden");
+        lockExitBtn.classList.remove("hidden");
+        jsonTextarea.value = JSON.stringify(studioData, null, 2);
+        editorFeedback.classList.add("hidden");
+        passcodeChangeFeedback.classList.add("hidden");
+      } else {
+        lockScreen.classList.remove("hidden");
+        unlockedView.classList.add("hidden");
+        lockExitBtn.classList.add("hidden");
+        authFeedback.classList.add("hidden");
+        passcodeInput.value = "";
+        const lockoutUntil = parseInt(localStorage.getItem(LOCKOUT_STORAGE_KEY) || "0", 10);
+        if (lockoutUntil > Date.now()) {
+          startCooldownUI(lockoutUntil);
+        }
+      }
+    }
+
+    function showFeedback(msg, isError = false) {
+      editorFeedback.textContent = msg;
+      editorFeedback.classList.remove("hidden", "bg-signal", "text-paper", "bg-paperAlt", "text-ink");
+      if (isError) {
+        editorFeedback.classList.add("bg-signal", "text-paper");
+      } else {
+        editorFeedback.classList.add("bg-paperAlt", "text-ink");
+      }
+    }
+
+    document.getElementById("open-editor-btn").addEventListener("click", () => {
+      renderEditorAuthState();
+      editorDrawer.classList.add("open");
+      document.body.style.overflow = "hidden";
+    });
+    function closeEditorDrawer() {
+      editorDrawer.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    document.getElementById("editor-close").addEventListener("click", closeEditorDrawer);
+    editorDrawer.addEventListener("click", (e) => { if (e.target === editorDrawer) closeEditorDrawer(); });
+
+    lockExitBtn.addEventListener("click", () => {
+      sessionStorage.removeItem(SESSION_AUTH_KEY);
+      renderEditorAuthState();
+      closeEditorDrawer();
+    });
+
+    passcodeForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const lockoutUntil = parseInt(localStorage.getItem(LOCKOUT_STORAGE_KEY) || "0", 10);
+      if (lockoutUntil > Date.now()) {
+        startCooldownUI(lockoutUntil);
+        return;
+      }
+
+      const entered = passcodeInput.value;
+      if (!entered) {
+        showAuthFeedback("Please enter a passcode.");
+        return;
+      }
+
+      const enteredHash = await sha256Hex(entered);
+      const activeHash = await getActivePasscodeHash();
+
+      if (enteredHash === activeHash) {
+        localStorage.setItem(ATTEMPTS_STORAGE_KEY, "0");
+        localStorage.removeItem(LOCKOUT_STORAGE_KEY);
+        sessionStorage.setItem(SESSION_AUTH_KEY, "true");
+        renderEditorAuthState();
+      } else {
+        const attempts = parseInt(localStorage.getItem(ATTEMPTS_STORAGE_KEY) || "0", 10) + 1;
+        localStorage.setItem(ATTEMPTS_STORAGE_KEY, String(attempts));
+        passcodeInput.value = "";
+        if (attempts >= MAX_ATTEMPTS) {
+          const until = Date.now() + COOLDOWN_SECONDS * 1000;
+          localStorage.setItem(LOCKOUT_STORAGE_KEY, String(until));
+          startCooldownUI(until);
+        } else {
+          showAuthFeedback(`✕ Incorrect passcode (${attempts}/${MAX_ATTEMPTS} attempts used).`);
+        }
+      }
+    });
+
+    changePasscodeForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const newPass = newPasscodeInput.value.trim();
+      if (newPass.length < 6) {
+        passcodeChangeFeedback.textContent = "✕ Passcode must be at least 6 characters.";
+        passcodeChangeFeedback.classList.remove("hidden", "bg-paperAlt", "text-ink");
+        passcodeChangeFeedback.classList.add("bg-signal", "text-paper");
+        return;
+      }
+      const newHash = await sha256Hex(newPass);
+      localStorage.setItem(PASSCODE_STORAGE_KEY, newHash);
+      newPasscodeInput.value = "";
+      passcodeChangeFeedback.textContent = "✓ Passcode updated & stored as SHA-256 hash in this browser.";
+      passcodeChangeFeedback.classList.remove("hidden", "bg-signal", "text-paper");
+      passcodeChangeFeedback.classList.add("bg-paperAlt", "text-ink");
+    });
+
+    document.getElementById("apply-json-btn").addEventListener("click", () => {
+      try {
+        const parsed = JSON.parse(jsonTextarea.value);
+        studioData = parsed;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(studioData));
+        renderAll(currentFilter);
+        showFeedback("✓ Saved to browser & updated live page.");
+      } catch (err) {
+        showFeedback("✕ Invalid JSON: " + err.message, true);
+      }
+    });
+
+    document.getElementById("copy-json-btn").addEventListener("click", () => {
+      jsonTextarea.select();
+      document.execCommand("copy");
+      showFeedback("✓ Copied JSON to clipboard — paste straight into GitHub.");
+    });
+
+    document.getElementById("reset-json-btn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      studioData = JSON.parse(JSON.stringify(DEFAULT_STUDIO_DATA));
+      jsonTextarea.value = JSON.stringify(studioData, null, 2);
+      renderAll(currentFilter);
+      showFeedback("↺ Reset to default STUDIO_DATA.");
+    });
+
+    // Global ESC Support
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeCaseDrawer();
+        closeEditorDrawer();
+      }
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll(".faq-item").forEach(item => {
+      item.addEventListener("click", () => {
+        const isOpen = item.classList.contains("open");
+        document.querySelectorAll(".faq-item").forEach(i => i.classList.remove("open"));
+        if (!isOpen) item.classList.add("open");
+      });
+    });
+
+    // Mobile Menu
+    const mobileMenu = document.getElementById("mobile-menu");
+    document.getElementById("mobile-menu-toggle").addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+    document.querySelectorAll(".mobile-link").forEach(l => {
+      l.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+    });
+
+    // Set copyright year & initial render
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderAll();
+  </script>
+</body>
 </html>

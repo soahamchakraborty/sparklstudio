@@ -1,0 +1,131 @@
+{
+  "statusBadge": "NOW ACCEPTING Q1 2027",
+  "nextSlotDate": "2027-01-08",
+  "lastUpdated": "2026-12-23",
+  "timeline": [
+    {
+      "date": "2026-12-23",
+      "tag": "SYSTEM",
+      "title": "Swavid — Brand Identity & Social Pilot shipped",
+      "note": "Delivered logo suite, typography rules, and 30 modular launch assets in 14 days."
+    },
+    {
+      "date": "2026-12-10",
+      "tag": "EDITORIAL",
+      "title": "Everything We Called Tomorrow went to print",
+      "note": "Completed paperback cover art, spine mechanicals, and interior typesetting grid."
+    },
+    {
+      "date": "2026-11-28",
+      "tag": "DECK",
+      "title": "Crammo Seed ERP Pitch Deck wrapped",
+      "note": "Neobrutalist investor narrative structured for campus SaaS fundraising conversations."
+    },
+    {
+      "date": "2026-11-12",
+      "tag": "STRATEGY",
+      "title": "Niera Pre-Launch EdTech Brand Sprint",
+      "note": "Built pre-launch visual identity and LinkedIn content engine for early waitlist traction."
+    }
+  ],
+  "projects": [
+    {
+      "id": "swavid",
+      "index": "01",
+      "title": "Swavid",
+      "category": "BRANDING",
+      "year": "2026",
+      "subtitle": "Brand Identity & Social Pilot for rapid digital recall.",
+      "problem": "Swavid needed to launch with institutional credibility without looking like another sterile corporate template.",
+      "deliverable": "Complete brand identity system, typography hierarchy, color tokens, and a plug-and-play social launch kit.",
+      "outcome": "Shipped in 14 days with immediate feed consistency and sharper founder-led positioning.",
+      "image": "https://placehold.co/1200x750/0F0F0F/F4F1EA?text=SWAVID+%E2%80%94+BRAND+%26+SOCIAL+PILOT"
+    },
+    {
+      "id": "ewct",
+      "index": "02",
+      "title": "Everything We Called Tomorrow",
+      "category": "EDITORIAL",
+      "year": "2026",
+      "subtitle": "Book Cover & Paperback Layout built for shelf tension.",
+      "problem": "The manuscript carried quiet emotional weight that generic stock-photo book covers completely erased.",
+      "deliverable": "Custom typographic paperback cover, back cover hierarchy, interior typesetting grid, and print-ready PDFs.",
+      "outcome": "Cohesive literary object engineered for physical bookshop contrast and digital thumbnail clarity.",
+      "image": "https://placehold.co/1200x750/FF3B1F/F4F1EA?text=EVERYTHING+WE+CALLED+TOMORROW"
+    },
+    {
+      "id": "crammo",
+      "index": "03",
+      "title": "Crammo",
+      "category": "BRANDING",
+      "year": "2025",
+      "subtitle": "Neobrutalist College ERP Pitch Deck that kills slide fatigue.",
+      "problem": "Investors see dozens of bland blue SaaS decks every week—Crammo needed to feel undeniably different on Slide 1.",
+      "deliverable": "End-to-end narrative restructuring, custom data visualizations, and brutalist slide system in Figma.",
+      "outcome": "Clear, punchy fundraising story built to hold VC attention from problem statement to ask.",
+      "image": "https://placehold.co/1200x750/ECE7DC/0F0F0F?text=CRAMMO+%E2%80%94+ERP+PITCH+DECK"
+    },
+    {
+      "id": "niera",
+      "index": "04",
+      "title": "Niera",
+      "category": "SOCIAL SYSTEMS",
+      "year": "2025",
+      "subtitle": "EdTech Pre-Launch Brand Strategy & LinkedIn Engine.",
+      "problem": "Zero product screenshots yet, but Niera needed to build founder trust and waitlist momentum before launch.",
+      "deliverable": "Pre-launch brand territory, repeatable LinkedIn carousel system, and editorial art direction rules.",
+      "outcome": "Turned a blank pre-launch page into a recognizable, high-contrast voice in the EdTech feed.",
+      "image": "https://placehold.co/1200x750/0047FF/F4F1EA?text=NIERA+%E2%80%94+EDTECH+ENGINE"
+    }
+  ],
+  "offers": [
+    {
+      "index": "01",
+      "name": "Brand Identity Sprint",
+      "price": "₹30K–₹50K",
+      "timeline": "2 Weeks / Pilot Ready",
+      "highlight": false,
+      "desc": "For early-stage teams needing a razor-sharp identity system that stops looking DIY overnight.",
+      "items": [
+        "Primary & secondary logo suite",
+        "Typography, color & grid system",
+        "Art direction & social starter kit",
+        "Full Figma & vector handoff"
+      ],
+      "cta": "Book Sprint →",
+      "href": "https://cal.com/soaham-chakraborty/studiosparkl"
+    },
+    {
+      "index": "02",
+      "name": "Social Content Engine",
+      "price": "Monthly Retainer",
+      "timeline": "Ongoing / Cancel Anytime",
+      "highlight": true,
+      "desc": "For funded startups posting consistently on LinkedIn & Instagram who refuse generic Canva slop.",
+      "items": [
+        "Custom carousel & launch graphics",
+        "Founder personal-brand visual rules",
+        "48-hour async turnaround cycles",
+        "Editable Figma template library"
+      ],
+      "cta": "Lock Monthly Slot →",
+      "href": "https://tally.so/r/WObWZe"
+    },
+    {
+      "index": "03",
+      "name": "Pitch Deck & Launch Kit",
+      "price": "₹40K–₹75K",
+      "timeline": "10 Days",
+      "highlight": false,
+      "desc": "Narrative-first Seed & Series A fundraising decks built to command room attention.",
+      "items": [
+        "Up to 18 custom-designed slides",
+        "Data visualization & product framing",
+        "Editorial PDF + editable source",
+        "Async Loom review rounds"
+      ],
+      "cta": "Start Deck Brief →",
+      "href": "https://tally.so/r/WObWZe"
+    }
+  ]
+}

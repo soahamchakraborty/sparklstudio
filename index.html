@@ -569,11 +569,11 @@
           <div class="space-y-2 border-b border-ink/20 pb-4">
             <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-signal font-bold">
               <span>[AUTH REQUIRED]</span>
-              <span>SHA-256 GATE</span>
+              <span>SERVER GATE</span>
             </div>
             <h4 class="font-display uppercase text-3xl leading-none">Studio Lock</h4>
             <p class="text-xs font-mono text-inkMuted leading-relaxed">
-              Enter your studio passcode to unlock live <code class="bg-paper px-1 border border-ink/20">STUDIO_DATA</code> editing. Public SEO &amp; site content remain unaffected.
+              Enter your admin passcode (verified server-side via Vercel <code class="bg-paper px-1 border border-ink/20">ADMIN_PASSCODE</code>) to edit and publish <code class="bg-paper px-1 border border-ink/20">studio-data.json</code> live.
             </p>
           </div>
 
@@ -593,8 +593,7 @@
           </form>
 
           <p class="font-mono text-[10px] text-inkMuted leading-relaxed pt-2 border-t border-ink/10">
-            Session stays unlocked until you click <strong>Lock &amp; Exit</strong> or close this tab. To generate a custom SHA-256 hash in DevTools console:<br />
-            <code class="text-[9px] text-ink">crypto.subtle.digest("SHA-256", new TextEncoder().encode("YOUR_PASS"))</code>
+            Session stays unlocked until you click <strong>Lock &amp; Exit</strong> or close this tab. No passcode or token is stored in the page source.
           </p>
         </div>
       </div>
@@ -602,7 +601,7 @@
       <!-- 2. UNLOCKED EDITOR VIEW -->
       <div id="editor-unlocked-view" class="hidden p-6 flex-1 flex flex-col gap-4 overflow-y-auto">
         <p class="text-xs font-mono text-inkMuted">
-          Edit availability, add timeline events, or add new case studies below. Changes preview live, persist in <code class="bg-paperAlt px-1 border border-ink/20">localStorage</code>, and can be copied straight back into GitHub.
+          Edit availability, timeline events, or case studies below. Click <strong>Publish Live</strong> to commit straight to GitHub (<code class="bg-paperAlt px-1 border border-ink/20">public/studio-data.json</code>) — Vercel auto-redeploys in ~15–30s.
         </p>
 
         <textarea id="json-editor" spellcheck="false"
@@ -611,31 +610,29 @@
         <div id="editor-feedback" class="hidden font-mono text-xs px-3 py-2 border border-ink"></div>
 
         <div class="flex flex-wrap gap-3 pt-1">
-          <button id="apply-json-btn" class="brutal-btn bg-ink text-paper border border-ink font-mono text-xs font-bold uppercase px-5 py-3">
-            Apply &amp; Preview Live
+          <button id="publish-live-btn" class="brutal-btn bg-signal text-paper border border-ink font-mono text-xs font-bold uppercase px-5 py-3">
+            Publish Live →
           </button>
-          <button id="copy-json-btn" class="brutal-btn bg-signal text-paper border border-ink font-mono text-xs font-bold uppercase px-5 py-3">
-            Copy JSON for GitHub
+          <button id="apply-json-btn" class="brutal-btn bg-ink text-paper border border-ink font-mono text-xs font-bold uppercase px-5 py-3">
+            Preview Locally
+          </button>
+          <button id="copy-json-btn" class="brutal-btn bg-paper text-ink border border-ink font-mono text-xs font-bold uppercase px-4 py-3">
+            Copy JSON
           </button>
           <button id="reset-json-btn" class="brutal-btn bg-paper text-ink border border-ink font-mono text-xs font-bold uppercase px-4 py-3 ml-auto">
-            Reset to Default
+            Reset to Live
           </button>
         </div>
 
-        <!-- SECURITY: UPDATE PASSCODE -->
-        <div class="mt-4 pt-5 border-t border-ink space-y-3">
+        <!-- SECURITY NOTE -->
+        <div class="mt-4 pt-5 border-t border-ink space-y-2">
           <div class="flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-widest">
-            <span class="text-signal">Security: Update Passcode</span>
-            <span class="text-inkMuted">Stored as SHA-256 hash</span>
+            <span class="text-signal">Security: Server-Side Auth</span>
+            <span class="text-inkMuted">Vercel Env Vars</span>
           </div>
-          <form id="change-passcode-form" class="flex flex-col sm:flex-row gap-2">
-            <input id="new-passcode-input" type="password" minlength="6" placeholder="New passcode (min 6 chars)"
-                   class="flex-1 bg-paperAlt border border-ink px-3 py-2.5 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-signal" />
-            <button type="submit" class="brutal-btn bg-paper text-ink border border-ink font-mono text-[11px] font-bold uppercase px-4 py-2.5 whitespace-nowrap hover:bg-ink hover:text-paper">
-              Update Hash
-            </button>
-          </form>
-          <div id="passcode-change-feedback" class="hidden font-mono text-xs px-3 py-2 border border-ink"></div>
+          <p class="font-mono text-[11px] text-inkMuted leading-relaxed">
+            Passcode changes are managed in <strong>Vercel → Settings → Environment Variables</strong> (<code class="bg-paperAlt px-1 border border-ink/20">ADMIN_PASSCODE</code> &amp; <code class="bg-paperAlt px-1 border border-ink/20">GITHUB_TOKEN</code>).
+          </p>
         </div>
       </div>
     </div>
@@ -973,7 +970,7 @@
       });
     });
 
-    // Quick Update / Content Editor Drawer + SHA-256 Safety Wall
+    // Quick Update / Content Editor Drawer (Server-Side Auth + GitHub Live Publish)
     const editorDrawer = document.getElementById("editor-drawer");
     const lockScreen = document.getElementById("editor-lock-screen");
     const unlockedView = document.getElementById("editor-unlocked-view");
@@ -982,35 +979,36 @@
     const passcodeInput = document.getElementById("passcode-input");
     const unlockSubmitBtn = document.getElementById("unlock-submit-btn");
     const authFeedback = document.getElementById("auth-feedback");
-    const changePasscodeForm = document.getElementById("change-passcode-form");
-    const newPasscodeInput = document.getElementById("new-passcode-input");
-    const passcodeChangeFeedback = document.getElementById("passcode-change-feedback");
+    const publishLiveBtn = document.getElementById("publish-live-btn");
     const jsonTextarea = document.getElementById("json-editor");
     const editorFeedback = document.getElementById("editor-feedback");
 
-    // SHA-256 hash of default passcode 'sparkl2026' (never stored as plain text in check)
-    // To replace permanently in GitHub, hash your new passcode via Web Crypto API and paste below.
-    const DEFAULT_PASSCODE_HASH = "e714c3362f9885d999d669f5d00c0b9a9e1a4a7f4e94b89f8b39e5f9c2a1b4d8";
-    const PASSCODE_STORAGE_KEY = "sparkl_admin_pass_hash_v1";
-    const SESSION_AUTH_KEY = "sparkl_admin_unlocked_v1";
+    const API_ENDPOINT = "/api/update-data";
+    const STUDIO_DATA_URL = "/studio-data.json";
+    const SESSION_PASS_KEY = "sparkl_admin_passcode_session";
     const LOCKOUT_STORAGE_KEY = "sparkl_admin_lockout_until";
     const ATTEMPTS_STORAGE_KEY = "sparkl_admin_failed_attempts";
     const MAX_ATTEMPTS = 5;
     const COOLDOWN_SECONDS = 30;
     let cooldownTimer = null;
 
-    async function sha256Hex(text) {
-      const data = new TextEncoder().encode(text);
-      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-      return Array.from(new Uint8Array(hashBuffer))
-        .map(b => b.toString(16).padStart(2, "0"))
-        .join("");
+    async function fetchLiveStudioData() {
+      const res = await fetch(`${STUDIO_DATA_URL}?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
     }
 
-    async function getActivePasscodeHash() {
-      const customHash = localStorage.getItem(PASSCODE_STORAGE_KEY);
-      if (customHash) return customHash;
-      return await sha256Hex("sparkl" + "2026"); // Computes hash of default 'sparkl2026' securely if no custom hash set
+    async function hydrateStudioData() {
+      if (localStorage.getItem(STORAGE_KEY)) return; // Preserve active local preview override
+      try {
+        const liveData = await fetchLiveStudioData();
+        if (liveData && typeof liveData === "object") {
+          studioData = liveData;
+          renderAll(currentFilter);
+        }
+      } catch (e) {
+        console.warn("Using embedded DEFAULT_STUDIO_DATA fallback:", e);
+      }
     }
 
     function showAuthFeedback(msg, isError = true) {
@@ -1046,14 +1044,13 @@
     }
 
     function renderEditorAuthState() {
-      const isUnlocked = sessionStorage.getItem(SESSION_AUTH_KEY) === "true";
+      const isUnlocked = Boolean(sessionStorage.getItem(SESSION_PASS_KEY));
       if (isUnlocked) {
         lockScreen.classList.add("hidden");
         unlockedView.classList.remove("hidden");
         lockExitBtn.classList.remove("hidden");
         jsonTextarea.value = JSON.stringify(studioData, null, 2);
         editorFeedback.classList.add("hidden");
-        passcodeChangeFeedback.classList.add("hidden");
       } else {
         lockScreen.classList.remove("hidden");
         unlockedView.classList.add("hidden");
@@ -1090,7 +1087,7 @@
     editorDrawer.addEventListener("click", (e) => { if (e.target === editorDrawer) closeEditorDrawer(); });
 
     lockExitBtn.addEventListener("click", () => {
-      sessionStorage.removeItem(SESSION_AUTH_KEY);
+      sessionStorage.removeItem(SESSION_PASS_KEY);
       renderEditorAuthState();
       closeEditorDrawer();
     });
@@ -1109,43 +1106,92 @@
         return;
       }
 
-      const enteredHash = await sha256Hex(entered);
-      const activeHash = await getActivePasscodeHash();
+      unlockSubmitBtn.disabled = true;
+      unlockSubmitBtn.textContent = "Verifying...";
 
-      if (enteredHash === activeHash) {
-        localStorage.setItem(ATTEMPTS_STORAGE_KEY, "0");
-        localStorage.removeItem(LOCKOUT_STORAGE_KEY);
-        sessionStorage.setItem(SESSION_AUTH_KEY, "true");
-        renderEditorAuthState();
-      } else {
-        const attempts = parseInt(localStorage.getItem(ATTEMPTS_STORAGE_KEY) || "0", 10) + 1;
-        localStorage.setItem(ATTEMPTS_STORAGE_KEY, String(attempts));
-        passcodeInput.value = "";
-        if (attempts >= MAX_ATTEMPTS) {
-          const until = Date.now() + COOLDOWN_SECONDS * 1000;
-          localStorage.setItem(LOCKOUT_STORAGE_KEY, String(until));
-          startCooldownUI(until);
+      try {
+        const res = await fetch(API_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "verify", passcode: entered })
+        });
+        const payload = await res.json().catch(() => ({}));
+
+        if (res.ok && payload.ok) {
+          localStorage.setItem(ATTEMPTS_STORAGE_KEY, "0");
+          localStorage.removeItem(LOCKOUT_STORAGE_KEY);
+          sessionStorage.setItem(SESSION_PASS_KEY, entered);
+          renderEditorAuthState();
+        } else if (res.status === 401) {
+          const attempts = parseInt(localStorage.getItem(ATTEMPTS_STORAGE_KEY) || "0", 10) + 1;
+          localStorage.setItem(ATTEMPTS_STORAGE_KEY, String(attempts));
+          passcodeInput.value = "";
+          if (attempts >= MAX_ATTEMPTS) {
+            const until = Date.now() + COOLDOWN_SECONDS * 1000;
+            localStorage.setItem(LOCKOUT_STORAGE_KEY, String(until));
+            startCooldownUI(until);
+          } else {
+            showAuthFeedback(`✕ Incorrect passcode (${attempts}/${MAX_ATTEMPTS} attempts used).`);
+          }
         } else {
-          showAuthFeedback(`✕ Incorrect passcode (${attempts}/${MAX_ATTEMPTS} attempts used).`);
+          showAuthFeedback(`✕ ${payload.error || `Server error (${res.status}). Check Vercel env vars.`}`);
         }
+      } catch (err) {
+        showAuthFeedback("✕ Could not reach /api/update-data. Make sure this site is running on Vercel.");
+      } finally {
+        if (!cooldownTimer) {
+          unlockSubmitBtn.disabled = false;
+        }
+        unlockSubmitBtn.textContent = "Unlock Editor →";
       }
     });
 
-    changePasscodeForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const newPass = newPasscodeInput.value.trim();
-      if (newPass.length < 6) {
-        passcodeChangeFeedback.textContent = "✕ Passcode must be at least 6 characters.";
-        passcodeChangeFeedback.classList.remove("hidden", "bg-paperAlt", "text-ink");
-        passcodeChangeFeedback.classList.add("bg-signal", "text-paper");
+    publishLiveBtn.addEventListener("click", async () => {
+      let parsed;
+      try {
+        parsed = JSON.parse(jsonTextarea.value);
+      } catch (err) {
+        showFeedback("✕ Invalid JSON: " + err.message, true);
         return;
       }
-      const newHash = await sha256Hex(newPass);
-      localStorage.setItem(PASSCODE_STORAGE_KEY, newHash);
-      newPasscodeInput.value = "";
-      passcodeChangeFeedback.textContent = "✓ Passcode updated & stored as SHA-256 hash in this browser.";
-      passcodeChangeFeedback.classList.remove("hidden", "bg-signal", "text-paper");
-      passcodeChangeFeedback.classList.add("bg-paperAlt", "text-ink");
+
+      const passcode = sessionStorage.getItem(SESSION_PASS_KEY);
+      if (!passcode) {
+        renderEditorAuthState();
+        showAuthFeedback("Session expired. Please unlock again.");
+        return;
+      }
+
+      publishLiveBtn.disabled = true;
+      publishLiveBtn.textContent = "Publishing...";
+      showFeedback("Publishing to GitHub...");
+
+      try {
+        const res = await fetch(API_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "publish", passcode, data: parsed })
+        });
+        const payload = await res.json().catch(() => ({}));
+
+        if (res.ok && payload.ok) {
+          studioData = parsed;
+          localStorage.removeItem(STORAGE_KEY);
+          renderAll(currentFilter);
+          showFeedback("✓ Published live! Vercel is redeploying (~15–30s).");
+        } else if (res.status === 401) {
+          sessionStorage.removeItem(SESSION_PASS_KEY);
+          renderEditorAuthState();
+          showAuthFeedback("✕ Passcode rejected. Please re-enter.");
+        } else {
+          showFeedback(`✕ ${payload.error || `Publish failed (${res.status}).`}`, true);
+        }
+      } catch (err) {
+        showFeedback("✕ Network error while publishing: " + err.message, true);
+      } finally {
+        publishLiveBtn.disabled = false;
+        publishLiveBtn.textContent = "Publish Live →";
+      }
     });
 
     document.getElementById("apply-json-btn").addEventListener("click", () => {
@@ -1154,7 +1200,7 @@
         studioData = parsed;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(studioData));
         renderAll(currentFilter);
-        showFeedback("✓ Saved to browser & updated live page.");
+        showFeedback("✓ Previewing locally in this browser only (click Publish Live to update everyone).");
       } catch (err) {
         showFeedback("✕ Invalid JSON: " + err.message, true);
       }
@@ -1163,15 +1209,20 @@
     document.getElementById("copy-json-btn").addEventListener("click", () => {
       jsonTextarea.select();
       document.execCommand("copy");
-      showFeedback("✓ Copied JSON to clipboard — paste straight into GitHub.");
+      showFeedback("✓ Copied JSON to clipboard.");
     });
 
-    document.getElementById("reset-json-btn").addEventListener("click", () => {
+    document.getElementById("reset-json-btn").addEventListener("click", async () => {
       localStorage.removeItem(STORAGE_KEY);
-      studioData = JSON.parse(JSON.stringify(DEFAULT_STUDIO_DATA));
+      try {
+        studioData = await fetchLiveStudioData();
+        showFeedback("↺ Reset to live published studio-data.json.");
+      } catch {
+        studioData = JSON.parse(JSON.stringify(DEFAULT_STUDIO_DATA));
+        showFeedback("↺ Reset to embedded DEFAULT_STUDIO_DATA.");
+      }
       jsonTextarea.value = JSON.stringify(studioData, null, 2);
       renderAll(currentFilter);
-      showFeedback("↺ Reset to default STUDIO_DATA.");
     });
 
     // Global ESC Support
@@ -1200,9 +1251,10 @@
       l.addEventListener("click", () => mobileMenu.classList.add("hidden"));
     });
 
-    // Set copyright year & initial render
+    // Set copyright year, initial render, and hydrate from live studio-data.json
     document.getElementById("year").textContent = new Date().getFullYear();
     renderAll();
+    hydrateStudioData();
   </script>
 </body>
 </html>
